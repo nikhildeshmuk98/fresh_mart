@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshMart - Contact Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #66bb6a;
+      --primary-light: #98ee99;
+      --primary-dark: #338a3e;
+      --secondary: #ffa726;
+      --secondary-light: #ffd95b;
+      --secondary-dark: #c77800;
+      
+      --bg: #121212;
+      --bg-gradient: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+      --text: #f5f5f5;
+      --text-light: #b0b0b0;
+      --card-bg: #1e1e1e;
+      --shadow: 0 8px 20px rgba(0,0,0,0.3);
+      --shadow-hover: 0 15px 30px rgba(0,0,0,0.4);
+      --transition: all 0.3s ease;
+      --border-radius: 15px;
+      --border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: var(--transition);
+    }
+
+    /* Header Styles */
+    header {
+      background: rgba(30, 30, 30, 0.95);
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+      border-bottom: var(--border);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+      transition: var(--transition);
+    }
+
+    .logo:hover i {
+      transform: rotate(-15deg);
+    }
+
+    .logo span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .back-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .back-btn:hover::before {
+      left: 100%;
+    }
+
+    .back-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 152, 0, 0.5);
+    }
+
+    /* Special Background for Contact Page */
+    .contact-bg {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(102, 187, 106, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 167, 38, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(102, 187, 106, 0.05) 0%, transparent 50%);
+    }
+
+    .contact-floating {
+      position: absolute;
+      font-size: 3.5rem;
+      opacity: 0.15;
+      animation: float-contact 15s ease-in-out infinite;
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+    }
+
+    .contact-floating:nth-child(1) { top: 10%; left: 5%; color: #66bb6a; animation-delay: 0s; }
+    .contact-floating:nth-child(2) { top: 20%; right: 10%; color: #ffa726; animation-delay: 3s; }
+    .contact-floating:nth-child(3) { bottom: 25%; left: 15%; color: #ef5350; animation-delay: 6s; }
+    .contact-floating:nth-child(4) { bottom: 15%; right: 5%; color: #42a5f5; animation-delay: 9s; }
+    .contact-floating:nth-child(5) { top: 50%; left: 3%; color: #ab47bc; animation-delay: 12s; }
+    .contact-floating:nth-child(6) { top: 15%; left: 60%; color: #8d6e63; animation-delay: 1s; }
+    .contact-floating:nth-child(7) { bottom: 30%; right: 20%; color: #78909c; animation-delay: 4s; }
+    .contact-floating:nth-child(8) { top: 65%; left: 70%; color: #ff7043; animation-delay: 7s; }
+
+    @keyframes float-contact {
+      0%, 100% { 
+        transform: translateY(0) rotate(0deg) scale(1); 
+      }
+      25% { 
+        transform: translateY(-30px) rotate(5deg) scale(1.05); 
+      }
+      50% { 
+        transform: translateY(-15px) rotate(-5deg) scale(1.03); 
+      }
+      75% { 
+        transform: translateY(-25px) rotate(3deg) scale(1.04); 
+      }
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 140px 2rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 3rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Contact Container */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+    }
+
+    /* Contact Info */
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: var(--border);
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--primary);
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .contact-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .contact-icon {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+      background: rgba(102, 187, 106, 0.1);
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      transition: var(--transition);
+    }
+
+    .contact-card:hover .contact-icon {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .contact-title {
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .contact-details {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    .contact-details p {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Contact Form */
+    .contact-form-container {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 3rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: var(--border);
+    }
+
+    .contact-form-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--secondary);
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .contact-form-container:hover::before {
+      transform: scaleX(1);
+    }
+
+    .form-title {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .form-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      position: relative;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-textarea {
+      padding: 1.2rem 1.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      background: #2a2a2a;
+      color: var(--text);
+      font-size: 1rem;
+      transition: var(--transition);
+      font-family: 'Poppins', sans-serif;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #333;
+      box-shadow: 0 0 0 3px rgba(102, 187, 106, 0.1), inset 0 2px 4px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1.3rem 2.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      box-shadow: 0 5px 15px rgba(102, 187, 106, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+
+    .submit-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(255, 167, 38, 0.5);
+    }
+
+    /* Map Section */
+    .map-section {
+      margin-bottom: 5rem;
+      background-image: url('https://images.unsplash.com/photo-1526779259212-939e64768f06?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    .map-section:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+    }
+
+    .map-container {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 12px;
+      padding: 25px;
+      display: inline-block;
+      max-width: 600px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .map-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .map-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-bottom: 5rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: var(--border);
+    }
+
+    .faq-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .faq-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .faq-question {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-answer {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-light);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 500px;
+    }
+
+    .faq-toggle {
+      color: var(--secondary);
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(180deg);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 5rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--secondary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Call and Email Links */
+    .call-link, .email-link {
+      color: var(--secondary-light);
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .call-link:hover, .email-link:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    /* Form Status Messages */
+    .form-status {
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-status.success {
+      background: rgba(102, 187, 106, 0.2);
+      border: 1px solid var(--primary);
+      color: var(--primary-light);
+      display: block;
+    }
+
+    .form-status.error {
+      background: rgba(239, 83, 80, 0.2);
+      border: 1px solid #ef5350;
+      color: #ffab91;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 1rem;
+      }
+      
+      .back-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+      }
+      
+      .contact-section {
+        padding: 120px 1rem 2rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .contact-form-container {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo span {
+        font-size: 1.2rem;
+      }
+      
+      .back-btn span {
+        display: none;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .contact-form-container {
+        padding: 1.5rem;
+      }
+      
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-card,
+    .contact-form-container,
+    .faq-item {
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .contact-card:nth-child(1) { animation-delay: 0.1s; }
+    .contact-card:nth-child(2) { animation-delay: 0.2s; }
+    .contact-card:nth-child(3) { animation-delay: 0.3s; }
+    .contact-form-container { animation-delay: 0.4s; }
+    .faq-item:nth-child(1) { animation-delay: 0.1s; }
+    .faq-item:nth-child(2) { animation-delay: 0.2s; }
+    .faq-item:nth-child(3) { animation-delay: 0.3s; }
+    .faq-item:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 100;
+      font-size: 1.5rem;
+    }
+
+    .fab:hover {
+      background: var(--secondary);
+      transform: scale(1.1);
+    }
+
+    /* Enhanced Back Button */
+    .back-icon {
+      position: fixed;
+      top: 90px;
+      left: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: var(--shadow);
+    }
+
+    .back-icon:hover {
+      background: var(--secondary);
+      transform: scale(1.1);
+    }
+
+    .back-icon::after {
+      content: 'Back to Home';
+      position: absolute;
+      left: 70px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .back-icon:hover::after {
+      opacity: 1;
+    }
+
+    /* Magical Scroll Effects */
+    .magical-scroll {
+      opacity: 0;
+      transform: translateY(50px) scale(0.9);
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .magical-scroll.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .magical-scroll:nth-child(odd) {
+      transform: translateX(-50px) rotate(-2deg);
+    }
+
+    .magical-scroll:nth-child(even) {
+      transform: translateX(50px) rotate(2deg);
+    }
+
+    .magical-scroll.visible:nth-child(odd),
+    .magical-scroll.visible:nth-child(even) {
+      transform: translateX(0) rotate(0);
+    }
+
+    /* Floating animation for contact cards */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .contact-card:hover {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Background particles for magical effect */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particle-float 15s infinite linear;
+    }
+
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-shopping-basket"></i>
+        <span>FreshMart</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Enhanced Back Icon -->
+  <div class="back-icon" onclick="window.location.href='index.html'">
+    <i class="fas fa-home"></i>
+  </div>
+
+  <!-- Special Background for Contact Page -->
+  <div class="contact-bg">
+    <div class="contact-floating"><i class="fas fa-apple-alt"></i></div>
+    <div class="contact-floating"><i class="fas fa-carrot"></i></div>
+    <div class="contact-floating"><i class="fas fa-cheese"></i></div>
+    <div class="contact-floating"><i class="fas fa-wine-bottle"></i></div>
+    <div class="contact-floating"><i class="fas fa-bread-slice"></i></div>
+    <div class="contact-floating"><i class="fas fa-egg"></i></div>
+    <div class="contact-floating"><i class="fas fa-lemon"></i></div>
+    <div class="contact-floating"><i class="fas fa-pepper-hot"></i></div>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <h2 class="section-title magical-scroll">Get In Touch</h2>
+    <p class="section-subtitle magical-scroll">We'd love to hear from you! Reach out with any questions, feedback, or special requests.</p>
+    
+    <div class="contact-container">
+      <!-- Contact Information -->
+      <div class="contact-info">
+        <div class="contact-card magical-scroll" id="location-card">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <h3 class="contact-title">Visit Our Store</h3>
+          <div class="contact-details">
+            <p>Vidyanagar</p>
+            <p>Opposite Bala Bharathi School</p>
+            <p>Kota Mandal, Tirupati District</p>
+            <p>Andhra Pradesh, India</p>
+          </div>
+        </div>
+        
+        <!-- Call Us Section -->
+        <div class="contact-card magical-scroll">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3 class="contact-title">Call Us</h3>
+          <div class="contact-details">
+            <p>Main: <a href="tel:+916309872249" class="call-link">+91 6309872249</a></p>
+            <p>Delivery: <a href="tel:+916309872249" class="call-link">+91 6309872249</a></p>
+            <p>Mon–Sat: 8am–10pm</p>
+            <p>Sun: 9am–8pm</p>
+          </div>
+        </div>
+        
+        <!-- Email Us Section -->
+        <div class="contact-card magical-scroll">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3 class="contact-title">Email Us</h3>
+          <div class="contact-details">
+            <p>General: <a href="mailto:infofreshmart4@gmail.com" class="email-link">infofreshmart4@gmail.com</a></p>
+            <p>Support: <a href="mailto:nikhildeshmuk98@gmail.com" class="email-link">nikhildeshmuk98@gmail.com</a></p>
+            <p>Careers: <a href="mailto:nikhildandolu14@gmail.com" class="email-link">nikhildandolu14@gmail.com</a></p>
+            <p>We respond within 24 hours</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Form -->
+      <div class="contact-form-container magical-scroll">
+        <h3 class="form-title">Send Us a Message</h3>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/xldpqrey" method="POST">
+          <div id="form-status" class="form-status"></div>
+          
+          <div class="form-group">
+            <label for="name" class="form-label">Your Name</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">Your Email</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" name="subject" class="form-input" placeholder="What is this regarding?">
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">Your Message</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Tell us how we can help you..." required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Map Section -->
+    <div class="map-section magical-scroll" id="map-section">
+      <div class="map-container">
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt map-icon"></i>
+          <h3>FreshMart Location</h3>
+          <p>Vidyanagar, Opposite Bala Bharathi School, Kota Mandal, Tirupati District, Andhra Pradesh, India</p>
+          <p>Tap here to open Google Maps and get directions!</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- FAQ Section -->
+    <div class="faq-section">
+      <h2 class="section-title magical-scroll">Frequently Asked Questions</h2>
+      <p class="section-subtitle magical-scroll">Quick answers to common questions about our services</p>
+      
+      <div class="faq-grid">
+        <div class="faq-item magical-scroll">
+          <div class="faq-question">
+            What are your delivery hours?
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            We offer delivery from 8am to 9pm daily. Same-day delivery is available for orders placed before 2pm.
+          </div>
+        </div>
+        
+        <div class="faq-item magical-scroll">
+          <div class="faq-question">
+            Do you offer organic products?
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            Yes! We have a wide selection of organic fruits, vegetables, dairy, and pantry items. Look for the "Organic" badge on our products.
+          </div>
+        </div>
+        
+        <div class="faq-item magical-scroll">
+          <div class="faq-question">
+            What is your return policy?
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            We offer a 100% satisfaction guarantee. If you're not happy with any product, contact us within 7 days for a full refund or replacement.
+          </div>
+        </div>
+        
+        <div class="faq-item magical-scroll">
+          <div class="faq-question">
+            How can I track my order?
+            <i class="fas fa-chevron-down faq-toggle"></i>
+          </div>
+          <div class="faq-answer">
+            Once your order ships, you'll receive a tracking link via email or text message. You can also track your order through your account on our website.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>FreshMart</h3>
+        <p>Your neighborhood grocery store providing fresh, high-quality products since 2010.</p>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/freshmart21/" target="_blank">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/916309872249" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="About.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Delivery Info</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Contact Info</h3>
+        <ul class="footer-links">
+          <li>
+            <a href="https://www.google.com/maps?q=Vidyanagar,+Opposite+BalaBharathi+School,+Kotamandal,+Tirupati+District,+Andhra+Pradesh,+India" target="_blank">
+              <i class="fas fa-map-marker-alt"></i> Vidyanagar, Opposite BalaBharathi School, India
+            </a>
+          </li>
+          <li>
+            <a href="tel:+916309872249">
+              <i class="fas fa-phone"></i> +91 6309872249
+            </a>
+          </li>
+          <li>
+            <a href="mailto:infofreshmart4@gmail.com">
+              <i class="fas fa-envelope"></i> infofreshmart4@gmail.com
+            </a>
+          </li>
+          <li><i class="fas fa-clock"></i> Mon-Sat: 8am-10pm, Sun: 9am-8pm</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      &copy; 2023 FreshMart Grocery Store. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <div class="fab" id="fab">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <script>
+    // Header shadow on scroll
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
+      } else {
+        header.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+      }
+    });
+
+    // FAQ toggle functionality
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', function() {
+        this.classList.toggle('active');
+      });
+    });
+
+    // Form submission with Formspree
+    const form = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('.submit-btn');
+      const originalText = submitBtn.innerHTML;
+      
+      // Show loading state
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      submitBtn.disabled = true;
+      
+      try {
+        const formData = new FormData(this);
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+        
+        if (response.ok) {
+          // Show success message
+          formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+          formStatus.className = 'form-status success';
+          form.reset();
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        // Show error message
+        formStatus.textContent = 'Oops! There was a problem sending your message. Please try again.';
+        formStatus.className = 'form-status error';
+      } finally {
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Hide status message after 5 seconds
+        setTimeout(() => {
+          formStatus.style.display = 'none';
+        }, 5000);
+      }
+    });
+
+    // Maps to open in Google Maps
+    document.getElementById("map-section").addEventListener("click", function() {
+      const destination = encodeURIComponent("Vidyanagar, Opposite Bala Bharathi School, Kota Mandal, Tirupati District, Andhra Pradesh, India");
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+      window.open(mapsUrl, "_blank");
+    });
+
+    // Contact information to open route map location in Google Maps
+    document.getElementById("location-card").addEventListener("click", function() {
+      const destination = encodeURIComponent("Vidyanagar, Opposite Bala Bharathi School, Kota Mandal, Tirupati District, Andhra Pradesh, India");
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+      window.open(mapsUrl, "_blank");
+    });
+
+    // Magical scroll animations
+    const magicalObserverOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const magicalObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, magicalObserverOptions);
+
+    document.querySelectorAll('.magical-scroll').forEach(el => {
+      magicalObserver.observe(el);
+    });
+
+    // Floating Action Button
+    const fab = document.getElementById('fab');
+    fab.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Show/hide FAB based on scroll position
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        fab.style.display = 'flex';
+      } else {
+        fab.style.display = 'none';
+      }
+    });
+
+    // Create background particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random properties
+        const size = Math.random() * 6 + 2;
+        const left = Math.random() * 100;
+        const animationDuration = Math.random() * 20 + 10;
+        const animationDelay = Math.random() * 5;
+        const color = `hsl(${Math.random() * 60 + 120}, 70%, 60%)`; // Green variations
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${left}%`;
+        particle.style.animationDuration = `${animationDuration}s`;
+        particle.style.animationDelay = `${animationDelay}s`;
+        particle.style.background = color;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Initialize page
+    createParticles();
+  </script>
+</body>
+</html>

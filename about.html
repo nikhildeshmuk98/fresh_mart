@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshMart - About Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #66bb6a;
+      --primary-light: #98ee99;
+      --primary-dark: #338a3e;
+      --secondary: #ffa726;
+      --secondary-light: #ffd95b;
+      --secondary-dark: #c77800;
+      
+      --bg: #121212;
+      --bg-gradient: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+      --text: #f5f5f5;
+      --text-light: #b0b0b0;
+      --card-bg: #1e1e1e;
+      --shadow: 0 8px 20px rgba(0,0,0,0.3);
+      --shadow-hover: 0 15px 30px rgba(0,0,0,0.4);
+      --transition: all 0.3s ease;
+      --border-radius: 15px;
+      --border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: var(--transition);
+    }
+
+    /* Header Styles */
+    header {
+      background: rgba(30, 30, 30, 0.95);
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+      border-bottom: var(--border);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo i {
+      color: var(--primary);
+      font-size: 2rem;
+      transition: var(--transition);
+    }
+
+    .logo:hover i {
+      transform: rotate(-15deg);
+    }
+
+    .logo span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .back-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .back-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .back-btn:hover::before {
+      left: 100%;
+    }
+
+    .back-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(255, 152, 0, 0.5);
+    }
+
+    .cart-icon {
+      position: relative;
+      font-size: 1.5rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cart-icon:hover {
+      color: var(--secondary);
+      transform: scale(1.1);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      margin-top: 80px;
+      height: 500px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 2rem;
+      position: relative;
+    }
+
+    .banner-content {
+      max-width: 800px;
+      z-index: 1;
+    }
+
+    .banner-title {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .banner-subtitle {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    }
+
+    .banner-btn {
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(255, 152, 0, 0.4);
+    }
+
+    .banner-btn:hover {
+      background: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+    }
+
+    /* Floating Background Animation */
+    .floating-bg {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .float {
+      position: absolute;
+      font-size: 3.5rem;
+      opacity: 0.1;
+      animation: move 12s ease-in-out infinite;
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,0.1));
+    }
+
+    .float:nth-child(1) { top: 10%; left: 5%; color: #4caf50; animation-delay: 0s; }
+    .float:nth-child(2) { top: 20%; right: 10%; color: #ff9800; animation-delay: 2s; }
+    .float:nth-child(3) { bottom: 25%; left: 15%; color: #f44336; animation-delay: 4s; }
+    .float:nth-child(4) { bottom: 15%; right: 5%; color: #2196f3; animation-delay: 6s; }
+    .float:nth-child(5) { top: 50%; left: 3%; color: #9c27b0; animation-delay: 8s; }
+    .float:nth-child(6) { top: 15%; left: 60%; color: #795548; animation-delay: 10s; }
+    .float:nth-child(7) { bottom: 30%; right: 20%; color: #607d8b; animation-delay: 1s; }
+    .float:nth-child(8) { top: 65%; left: 70%; color: #ff5722; animation-delay: 7s; }
+
+    @keyframes move {
+      0%, 100% { 
+        transform: translateY(0) rotate(0deg) scale(1); 
+      }
+      25% { 
+        transform: translateY(-40px) rotate(5deg) scale(1.1); 
+      }
+      50% { 
+        transform: translateY(-20px) rotate(-5deg) scale(1.05); 
+      }
+      75% { 
+        transform: translateY(-30px) rotate(3deg) scale(1.08); 
+      }
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 4rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: var(--text-light);
+      margin-bottom: 3rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Story Section */
+    .story-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+      align-items: center;
+    }
+
+    .story-content h3 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .story-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      color: var(--text-light);
+    }
+
+    .story-image {
+      background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+      border-radius: var(--border-radius);
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      overflow: hidden;
+    }
+
+    .story-image:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Values Section */
+    .values-section {
+      margin-bottom: 5rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .value-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      text-align: center;
+      position: relative;
+      border: var(--border);
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--primary);
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .value-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .value-icon {
+      font-size: 3.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .value-title {
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .value-description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-light);
+    }
+
+    /* Team Section */
+    .team-section {
+      margin-bottom: 5rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+
+    .team-card {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      border: var(--border);
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .team-image {
+      height: 250px;
+      background: linear-gradient(135deg, #2a2a2a, #3a3a3a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .team-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .team-card:hover .team-image img {
+      transform: scale(1.05);
+    }
+
+    .team-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.7));
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .team-card:hover .team-overlay {
+      opacity: 1;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 50%;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .team-info {
+      padding: 1.8rem;
+      text-align: center;
+    }
+
+    .team-name {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .team-role {
+      font-size: 1rem;
+      color: var(--secondary);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .team-bio {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      background: var(--primary);
+      color: white;
+      padding: 5rem 2rem;
+      border-radius: var(--border-radius);
+      margin-bottom: 5rem;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .stat-item {
+      padding: 1.5rem;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 5rem;
+      border: var(--border);
+    }
+
+    .cta-title {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-description {
+      font-size: 1.1rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+    }
+
+    .cta-button:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(255, 152, 0, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 5rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-column h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-column h3::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--secondary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: white;
+      padding-left: 5px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 1rem;
+      }
+      
+      .hero-banner {
+        height: 400px;
+        margin-top: 70px;
+      }
+      
+      .banner-title {
+        font-size: 2.5rem;
+      }
+      
+      .banner-subtitle {
+        font-size: 1.2rem;
+      }
+      
+      .about-section {
+        padding: 2rem 1rem;
+      }
+      
+      .section-title {
+        font-size: 2.2rem;
+      }
+      
+      .story-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .story-image {
+        height: 300px;
+        font-size: 6rem;
+        order: -1;
+      }
+      
+      .values-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo span {
+        font-size: 1.2rem;
+      }
+      
+      .back-btn span {
+        display: none;
+      }
+      
+      .banner-title {
+        font-size: 2rem;
+      }
+      
+      .banner-subtitle {
+        font-size: 1rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .value-card,
+    .team-card {
+      animation: fadeIn 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .value-card:nth-child(1) { animation-delay: 0.1s; }
+    .value-card:nth-child(2) { animation-delay: 0.2s; }
+    .value-card:nth-child(3) { animation-delay: 0.3s; }
+    .team-card:nth-child(1) { animation-delay: 0.1s; }
+    .team-card:nth-child(2) { animation-delay: 0.2s; }
+    .team-card:nth-child(3) { animation-delay: 0.3s; }
+    .team-card:nth-child(4) { animation-delay: 0.4s; }
+
+    /* Magical Scroll Animations */
+    .magical-scroll {
+      opacity: 0;
+      transform: translateY(50px) scale(0.9);
+      transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .magical-scroll.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .magical-scroll:nth-child(odd) {
+      transform: translateX(-50px) rotate(-2deg);
+    }
+
+    .magical-scroll:nth-child(even) {
+      transform: translateX(50px) rotate(2deg);
+    }
+
+    .magical-scroll.visible:nth-child(odd),
+    .magical-scroll.visible:nth-child(even) {
+      transform: translateX(0) rotate(0);
+    }
+
+    /* Background particles for magical effect */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particle-float 15s infinite linear;
+    }
+
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ENHANCED CART POPUP */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-popup {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      height: 100vh;
+      background: var(--card-bg);
+      box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+      z-index: 1100;
+      transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .cart-popup.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--primary);
+      color: white;
+      position: relative;
+    }
+
+    .cart-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      z-index: -1;
+    }
+
+    .cart-header h3 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-header h3 i {
+      font-size: 1.3rem;
+    }
+
+    .close-cart {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      color: white;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-cart:hover {
+      background: rgba(255,255,255,0.3);
+      transform: rotate(90deg);
+    }
+
+    .cart-body {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+      background: var(--bg);
+    }
+
+    .cart-items-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 1.2rem;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .cart-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--primary);
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+
+    .cart-item:hover::before {
+      transform: scaleY(1);
+    }
+
+    .cart-item-image {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      margin-right: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      font-size: 1.1rem;
+    }
+
+    .cart-item-price {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .cart-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,0,0,0.05);
+      border-radius: 20px;
+      padding: 0.3rem;
+    }
+
+    .quantity-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: bold;
+    }
+
+    .quantity-btn:hover {
+      background: var(--secondary);
+      transform: scale(1.1);
+    }
+
+    .quantity {
+      min-width: 30px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: #ff5252;
+      cursor: pointer;
+      font-size: 1.3rem;
+      transition: var(--transition);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-item:hover {
+      background: rgba(255, 82, 82, 0.1);
+      transform: scale(1.1);
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .empty-cart i {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      opacity: 0.7;
+    }
+
+    .empty-cart p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .continue-shopping {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .continue-shopping:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+    }
+
+    .cart-footer {
+      padding: 1.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--card-bg);
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+    .cart-summary {
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      color: var(--text);
+    }
+
+    .summary-row.discount {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .summary-row.total {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--secondary);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 1.2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .checkout-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .checkout-btn:hover::before {
+      left: 100%;
+    }
+
+    .checkout-btn:hover {
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 152, 0, 0.4);
+    }
+
+    /* Floating Action Button */
+    .fab-container {
+      position: fixed;
+      left: 30px;
+      bottom: 30px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .fab {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1.5rem;
+      position: relative;
+    }
+
+    .fab:hover {
+      transform: scale(1.1);
+      background: var(--secondary);
+    }
+
+    .fab-tooltip {
+      position: absolute;
+      left: 70px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .fab:hover .fab-tooltip {
+      opacity: 1;
+    }
+
+    .fab-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .fab-container.active .fab-menu {
+      max-height: 300px;
+    }
+
+    .fab-main i {
+      transition: var(--transition);
+    }
+
+    .fab-container.active .fab-main i {
+      transform: rotate(45deg);
+    }
+
+    /* Enhanced Back Button */
+    .back-icon {
+      position: fixed;
+      top: 90px;
+      left: 30px;
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: var(--shadow);
+    }
+
+    .back-icon:hover {
+      background: var(--secondary);
+      transform: scale(1.1);
+    }
+
+    .back-icon::after {
+      content: 'Back to Home';
+      position: absolute;
+      left: 70px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .back-icon:hover::after {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-shopping-basket"></i>
+        <span>FreshMart</span>
+      </a>
+      <div class="nav-actions">
+        <div class="cart-icon" id="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </div>
+        
+      </div>
+    </div>
+  </header>
+
+  <!-- Enhanced Back Icon -->
+  <div class="back-icon" onclick="window.location.href='index.html'">
+    <i class="fas fa-home"></i>
+  </div>
+
+
+  <!-- Enhanced Cart Popup -->
+  <div class="overlay" id="overlay"></div>
+  <div class="cart-popup" id="cart-popup">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Your Shopping Cart</h3>
+      <button class="close-cart" id="close-cart">&times;</button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="empty-cart" id="empty-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <p>Your cart is empty</p>
+        <button class="continue-shopping" id="continue-shopping">
+          <i class="fas fa-store"></i> Continue Shopping
+        </button>
+      </div>
+      <div class="cart-items-container" id="cart-items-container">
+        <!-- Cart items will be dynamically added here -->
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal-amount">₹0</span>
+        </div>
+        <div class="summary-row discount">
+          <span>Discount (20% on items > ₹500):</span>
+          <span id="discount-amount">-₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery:</span>
+          <span id="delivery-charge">₹40</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total:</span>
+          <span id="total-amount">₹0</span>
+        </div>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">
+        <i class="fas fa-credit-card"></i> Proceed to Checkout
+      </button>
+    </div>
+  </div>
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="banner-content">
+      <h1 class="banner-title magical-scroll">Welcome to FreshMart</h1>
+      <p class="banner-subtitle magical-scroll">Your trusted partner for fresh, quality groceries since 2010</p>
+      <button class="banner-btn magical-scroll" onclick="window.location.href='products.html'">
+        <i class="fas fa-shopping-basket"></i>
+        Shop Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Floating Action Button -->
+  <div class="fab-container" id="fabContainer">
+    <div class="fab fab-main" id="fabMain">
+      <i class="fas fa-plus"></i>
+      <span class="fab-tooltip">Quick Actions</span>
+    </div>
+    <div class="fab-menu">
+      <div class="fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+        <span class="fab-tooltip">Scroll to Top</span>
+      </div>
+      <div class="fab" onclick="window.location.href='products.html'">
+        <i class="fas fa-shopping-basket"></i>
+        <span class="fab-tooltip">Shop Now</span>
+      </div>
+      <div class="fab" onclick="window.location.href='contact.html'">
+        <i class="fas fa-headset"></i>
+        <span class="fab-tooltip">Contact Us</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Background -->
+  <div class="floating-bg">
+    <div class="float"><i class="fas fa-apple-alt"></i></div>
+    <div class="float"><i class="fas fa-carrot"></i></div>
+    <div class="float"><i class="fas fa-cheese"></i></div>
+    <div class="float"><i class="fas fa-wine-bottle"></i></div>
+    <div class="float"><i class="fas fa-bread-slice"></i></div>
+    <div class="float"><i class="fas fa-egg"></i></div>
+    <div class="float"><i class="fas fa-lemon"></i></div>
+    <div class="float"><i class="fas fa-pepper-hot"></i></div>
+  </div>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2 class="section-title magical-scroll">Our Story</h2>
+    <p class="section-subtitle magical-scroll">From a small neighborhood market to your trusted grocery partner, discover the journey of FreshMart</p>
+    
+    <div class="story-section">
+      <div class="story-content magical-scroll">
+        <h3>Fresh Beginnings</h3>
+        <p>FreshMart was founded in 2010 with a simple mission: to provide fresh, high-quality groceries at affordable prices to our local community. What started as a small family-owned market has grown into a beloved neighborhood institution.</p>
+        <p>Our founder, Muthukuru Sreenivasulu, believed that everyone deserves access to wholesome food without breaking the bank. She started with just a handful of locally sourced products and a commitment to customer service that quickly made FreshMart a community favorite.</p>
+        <p>Today, we continue to honor Sreenivasulu vision by working directly with local farmers and trusted suppliers to bring you the best selection of fresh produce, pantry staples, and household essentials.</p>
+      </div>
+      <div class="story-image magical-scroll">
+        <i class="fas fa-store"></i>
+      </div>
+    </div>
+    
+    <!-- Values Section -->
+    <div class="values-section">
+      <h2 class="section-title magical-scroll">Our Values</h2>
+      <p class="section-subtitle magical-scroll">The principles that guide everything we do at FreshMart</p>
+      
+      <div class="values-grid">
+        <div class="value-card magical-scroll">
+          <div class="value-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3 class="value-title">Quality First</h3>
+          <p class="value-description">We carefully select every product to ensure it meets our high standards for freshness, taste, and nutritional value.</p>
+        </div>
+        
+        <div class="value-card magical-scroll">
+          <div class="value-icon">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3 class="value-title">Community Focus</h3>
+          <p class="value-description">We're committed to supporting our local community through partnerships with local producers and charitable initiatives.</p>
+        </div>
+        
+        <div class="value-card magical-scroll">
+          <div class="value-icon">
+            <i class="fas fa-recycle"></i>
+          </div>
+          <h3 class="value-title">Sustainability</h3>
+          <p class="value-description">We prioritize eco-friendly practices, from reducing packaging waste to sourcing from sustainable producers.</p>
+        </div>
+        
+        <div class="value-card magical-scroll">
+          <div class="value-icon">
+            <i class="fas fa-award"></i>
+          </div>
+          <h3 class="value-title">Customer Service</h3>
+          <p class="value-description">Our friendly and knowledgeable staff are always here to help you find exactly what you need with a smile.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Team Section -->
+    <div class="team-section">
+      <h2 class="section-title magical-scroll">Meet Our Team</h2>
+      <p class="section-subtitle magical-scroll">The passionate people behind FreshMart's success</p>
+      
+      <div class="team-grid">
+        <div class="team-card magical-scroll">
+          <div class="team-image">
+            <img src="images/founder.png" alt="Muthukuru Sreenivasulu">
+            <div class="team-overlay">
+              <div class="social-links">
+                
+               
+              </div>
+            </div>
+          </div>
+          <div class="team-info">
+            <h3 class="team-name">Muthukuru Sreenivasulu</h3>
+            <p class="team-role">Founder & CEO</p>
+            <p class="team-bio">
+              With over 20 years in the grocery industry, Sreenivasulu's vision continues to guide FreshMart's growth and community impact.
+            </p>
+          </div>
+        </div>
+        
+        <div class="team-card magical-scroll">
+          <div class="team-image">
+            <img src="images/karunakar.png" alt="Karunakar Dandolu">
+            <div class="team-overlay">
+              <div class="social-links">
+              
+              </div>
+            </div>
+          </div>
+          <div class="team-info">
+            <h3 class="team-name">Karunakar Dandolu</h3>
+            <p class="team-role">Head of Operations</p>
+            <p class="team-bio">Karunakar ensures our stores run smoothly and our supply chain maintains the highest standards of quality and efficiency.</p>
+          </div>
+        </div>
+        
+        <div class="team-card magical-scroll">
+          <div class="team-image">
+            <img src="images/nikhil.png" alt="Nikhil Dandolu">
+            <div class="team-overlay">
+              <div class="social-links">
+               
+              </div>
+            </div>
+          </div>
+          <div class="team-info">
+            <h3 class="team-name">Nikhil Dandolu</h3>
+            <p class="team-role">Head Buyer</p>
+            <p class="team-bio">Nikhil expertise in sourcing ensures we offer the freshest and most diverse selection of products to our customers.</p>
+          </div>
+        </div>
+        
+        <div class="team-card magical-scroll">
+          <div class="team-image">
+            <img src="images/lucky.png" alt="Divya Dandolu">
+            <div class="team-overlay">
+              <div class="social-links">
+               
+              </div>
+            </div>
+          </div>
+          <div class="team-info">
+            <h3 class="team-name">Lokesh Muthukuru</h3>
+            <p class="team-role">Customer Experience Manager</p>
+            <p class="team-bio">Lokesh Muthukuru and his team work tirelessly to ensure every customer has an exceptional shopping experience at FreshMart.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Stats Section -->
+    <div class="stats-section">
+      <h2 class="section-title magical-scroll" style="color: white;">By The Numbers</h2>
+      <p class="section-subtitle magical-scroll" style="color: rgba(255,255,255,0.9);">Our impact in the community over the years</p>
+      
+      <div class="stats-grid">
+        <div class="stat-item magical-scroll">
+          <div class="stat-number">13+</div>
+          <div class="stat-label">Years Serving</div>
+        </div>
+        <div class="stat-item magical-scroll">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Local Partners</div>
+        </div>
+        <div class="stat-item magical-scroll">
+          <div class="stat-number">10K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item magical-scroll">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Satisfaction Guarantee</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <h2 class="cta-title magical-scroll">Join the FreshMart Family</h2>
+      <p class="cta-description magical-scroll">Experience the difference that quality products and exceptional service can make in your daily life. Visit us today or shop online for convenient home delivery.</p>
+      <button class="cta-button magical-scroll" onclick="window.location.href='products.html'">
+        <i class="fas fa-shopping-basket"></i>
+        Shop Our Products
+      </button>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>FreshMart</h3>
+        <p>Your neighborhood grocery store providing fresh, high-quality products since 2010.</p>
+        <div class="social-icons">
+          <a href="https://www.instagram.com/freshmart21/" 
+             target="_blank" 
+             style="color:inherit; font-size:20px; text-decoration:none; transition: color 0.3s ease;" 
+             onmouseover="this.style.color='#C13584'" 
+             onmouseout="this.style.color='inherit'">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://wa.me/916309872249" 
+             target="_blank" 
+             style="color:inherit; font-size:20px; text-decoration:none; transition: color 0.3s ease;" 
+             onmouseover="this.style.color='#25D366'" 
+             onmouseout="this.style.color='inherit'">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+        </div>
+      </div>
+      <div class="footer-column" style="flex:1; min-width:180px; margin:12px;">
+        <h3 style="font-family: 'Poppins', sans-serif; font-size: 18px; color:#ffb400; margin-bottom:12px; text-transform: uppercase; letter-spacing: 1px;">
+          Quick Links
+        </h3>
+        <ul class="footer-links" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px;">
+          <li><a href="index.html" style="text-decoration:none; color:#f4f4f4; transition: color 0.3s, transform 0.2s;" 
+                 onmouseover="this.style.color='#ffda6a'; this.style.transform='translateX(5px)';" 
+                 onmouseout="this.style.color='#f4f4f4'; this.style.transform='translateX(0)';">Home</a></li>
+          <li><a href="products.html" style="text-decoration:none; color:#f4f4f4; transition: color 0.3s, transform 0.2s;" 
+                 onmouseover="this.style.color='#ffda6a'; this.style.transform='translateX(5px)';" 
+                 onmouseout="this.style.color='#f4f4f4'; this.style.transform='translateX(0)';">Products</a></li>
+          <li><a href="About.html" style="text-decoration:none; color:#f4f4f4; transition: color 0.3s, transform 0.2s;" 
+                 onmouseover="this.style.color='#ffda6a'; this.style.transform='translateX(5px)';" 
+                 onmouseout="this.style.color='#f4f4f4'; this.style.transform='translateX(0)';">About Us</a></li>
+          <li><a href="contact.html" style="text-decoration:none; color:#f4f4f4; transition: color 0.3s, transform 0.2s;" 
+                 onmouseover="this.style.color='#ffda6a'; this.style.transform='translateX(5px)';" 
+                 onmouseout="this.style.color='#f4f4f4'; this.style.transform='translateX(0)';">Contact</a></li>
+          <li><a href="#" style="text-decoration:none; color:#f4f4f4; transition: color 0.3s, transform 0.2s;" 
+                 onmouseover="this.style.color='#ffda6a'; this.style.transform='translateX(5px)';" 
+                 onmouseout="this.style.color='#f4f4f4'; this.style.transform='translateX(0)';">Delivery Info</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Contact Info</h3>
+        <ul class="footer-links">
+          <li style="list-style: none;">
+            <a href="https://www.google.com/maps?q=Vidyanagar,+Opposite+BalaBharathi+School,+Kotamandal,+Tirupati+District,+Andhra+Pradesh,+India" 
+               target="_blank"
+               style="color: inherit; text-decoration: none; transition: color 0.3s ease;"
+               onmouseover="this.style.color='#ffb400'"
+               onmouseout="this.style.color='inherit'">
+              <i class="fas fa-map-marker-alt"></i> Vidyanagar, Opposite BalaBharathi School, India
+            </a>
+          </li>
+          <li style="list-style: none;">
+            <a href="tel:+916309872249" 
+               style="color: inherit; text-decoration: none; transition: color 0.3s ease;"
+               onmouseover="this.style.color='#ffb400'" 
+               onmouseout="this.style.color='inherit'">
+              <i class="fas fa-phone"></i> +91 6309872249
+            </a>
+          </li>
+          <li style="list-style: none;">
+            <a href="mailto:infofreshmart4@gmail.com" 
+               style="color: inherit; text-decoration: none; transition: color 0.3s ease;"
+               onmouseover="this.style.color='#ffb400'" 
+               onmouseout="this.style.color='inherit'">
+              <i class="fas fa-envelope"></i> infofreshmart4@gmail.com
+            </a>
+          </li>
+          <li><i class="fas fa-clock"></i> Mon-Sat: 8am-10pm, Sun: 9am-8pm</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      &copy; 2023 FreshMart Grocery Store. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Enhanced Cart functionality
+    const cart = [];
+    const cartCount = document.getElementById('cart-count');
+    const cartPopup = document.getElementById('cart-popup');
+    const cartBody = document.getElementById('cart-body');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const emptyCartMsg = document.getElementById('empty-cart');
+    const subtotalAmount = document.getElementById('subtotal-amount');
+    const discountAmount = document.getElementById('discount-amount');
+    const deliveryCharge = document.getElementById('delivery-charge');
+    const totalAmount = document.getElementById('total-amount');
+    const overlay = document.getElementById('overlay');
+    const cartIcon = document.getElementById('cart-icon');
+    const closeCart = document.getElementById('close-cart');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const continueShoppingBtn = document.getElementById('continue-shopping');
+
+    // Update cart count
+    function updateCartCount() {
+      const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+      cartCount.textContent = totalItems;
+    }
+
+    // Calculate discount for expensive items
+    function calculateDiscount(subtotal) {
+      let discount = 0;
+      cart.forEach(item => {
+        if (item.price > 500) {
+          discount += item.price * item.quantity * 0.2; // 20% discount for items over ₹500
+        }
+      });
+      return discount;
+    }
+
+    // Update total amount with discount and delivery logic
+    function updateTotalAmount() {
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const discount = calculateDiscount(subtotal);
+      const discountedSubtotal = subtotal - discount;
+      const delivery = discountedSubtotal >= 1000 ? 0 : 40;
+      const total = discountedSubtotal + delivery;
+      
+      subtotalAmount.textContent = `₹${subtotal}`;
+      discountAmount.textContent = `-₹${discount}`;
+      deliveryCharge.textContent = delivery === 0 ? 'Free' : `₹${delivery}`;
+      totalAmount.textContent = `₹${total}`;
+    }
+
+    // Get product icon based on name
+    function getProductIcon(name) {
+      const icons = {
+        'Apple': 'apple-alt',
+        'Carrot': 'carrot',
+        'Cheese': 'cheese',
+        'Eggs': 'egg',
+        'Bread': 'bread-slice',
+        'Olive Oil': 'wine-bottle',
+        'Rice': 'rice',
+        'Milk': 'wine-bottle',
+        'Whole Wheat Bread': 'bread-slice'
+      };
+      return icons[name] || 'shopping-basket';
+    }
+
+    // Render cart items
+    function renderCart() {
+      // Clear cart body
+      cartItemsContainer.innerHTML = '';
+      
+      if (cart.length === 0) {
+        // Show empty cart message
+        emptyCartMsg.style.display = 'flex';
+        cartItemsContainer.style.display = 'none';
+        updateTotalAmount();
+      } else {
+        // Hide empty cart message
+        emptyCartMsg.style.display = 'none';
+        cartItemsContainer.style.display = 'flex';
+        
+        // Add each item to cart
+        cart.forEach(item => {
+          const cartItem = document.createElement('div');
+          cartItem.className = 'cart-item';
+          cartItem.innerHTML = `
+            <div class="cart-item-image">
+              <i class="fas fa-${getProductIcon(item.name)}"></i>
+            </div>
+            <div class="cart-item-details">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-price">₹${item.price * item.quantity}</div>
+            </div>
+            <div class="cart-item-actions">
+              <div class="quantity-control">
+                <button class="quantity-btn minus" data-id="${item.id}">-</button>
+                <span class="quantity">${item.quantity}</span>
+                <button class="quantity-btn plus" data-id="${item.id}">+</button>
+              </div>
+              <button class="remove-item" data-id="${item.id}">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          `;
+          cartItemsContainer.appendChild(cartItem);
+        });
+        
+        // Add event listeners to quantity buttons
+        document.querySelectorAll('.quantity-btn.minus').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            decreaseQuantity(id);
+          });
+        });
+        
+        document.querySelectorAll('.quantity-btn.plus').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            increaseQuantity(id);
+          });
+        });
+        
+        // Add event listeners to remove buttons
+        document.querySelectorAll('.remove-item').forEach(btn => {
+          btn.addEventListener('click', function() {
+            const id = this.getAttribute('data-id');
+            removeFromCart(id);
+          });
+        });
+        
+        // Update total amount
+        updateTotalAmount();
+      }
+    }
+
+    // Increase quantity
+    function increaseQuantity(id) {
+      const item = cart.find(item => item.id === id);
+      if (item) {
+        item.quantity += 1;
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    // Decrease quantity
+    function decreaseQuantity(id) {
+      const item = cart.find(item => item.id === id);
+      if (item) {
+        if (item.quantity > 1) {
+          item.quantity -= 1;
+        } else {
+          // Remove item if quantity is 1
+          removeFromCart(id);
+          return;
+        }
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    // Remove from cart
+    function removeFromCart(id) {
+      const index = cart.findIndex(item => item.id === id);
+      if (index !== -1) {
+        cart.splice(index, 1);
+        updateCartCount();
+        renderCart();
+      }
+    }
+
+    // Toggle cart popup
+    cartIcon.addEventListener('click', () => {
+      cartPopup.classList.add('open');
+      overlay.classList.add('active');
+    });
+
+    // Close cart popup
+    closeCart.addEventListener('click', () => {
+      cartPopup.classList.remove('open');
+      overlay.classList.remove('active');
+    });
+
+    // Close cart when clicking overlay
+    overlay.addEventListener('click', () => {
+      cartPopup.classList.remove('open');
+      overlay.classList.remove('active');
+    });
+
+    // Continue shopping button
+    continueShoppingBtn.addEventListener('click', () => {
+      cartPopup.classList.remove('open');
+      overlay.classList.remove('active');
+    });
+
+    // Header shadow on scroll
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
+      } else {
+        header.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+      }
+    });
+
+    // Stats counter animation
+    function animateStats() {
+      const statNumbers = document.querySelectorAll('.stat-number');
+      const statsSection = document.querySelector('.stats-section');
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            statNumbers.forEach(stat => {
+              const target = parseInt(stat.textContent);
+              let current = 0;
+              const increment = target / 50;
+              const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                  current = target;
+                  clearInterval(timer);
+                }
+                stat.textContent = Math.floor(current) + (stat.textContent.includes('%') ? '%' : '+');
+              }, 30);
+            });
+            observer.unobserve(statsSection);
+          }
+        });
+      });
+      
+      observer.observe(statsSection);
+    }
+    
+    // Initialize when page loads
+    window.addEventListener('load', animateStats);
+    
+    // Floating Action Button functionality
+    const fabContainer = document.getElementById('fabContainer');
+    const fabMain = document.getElementById('fabMain');
+    
+    fabMain.addEventListener('click', () => {
+      fabContainer.classList.toggle('active');
+    });
+
+    // Magical scroll animations
+    const magicalObserverOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const magicalObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, magicalObserverOptions);
+
+    document.querySelectorAll('.magical-scroll').forEach(el => {
+      magicalObserver.observe(el);
+    });
+
+    // Create background particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random properties
+        const size = Math.random() * 6 + 2;
+        const left = Math.random() * 100;
+        const animationDuration = Math.random() * 20 + 10;
+        const animationDelay = Math.random() * 5;
+        const color = `hsl(${Math.random() * 60 + 120}, 70%, 60%)`; // Green variations
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${left}%`;
+        particle.style.animationDuration = `${animationDuration}s`;
+        particle.style.animationDelay = `${animationDelay}s`;
+        particle.style.background = color;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Initialize cart display and create particles
+    updateCartCount();
+    renderCart();
+    createParticles();
+  </script>
+</body>
+</html>

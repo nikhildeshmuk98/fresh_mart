@@ -1,0 +1,3295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --primary-light: #C8E6C9;
+            --secondary: #FF9800;
+            --secondary-dark: #F57C00;
+            --accent: #2196F3;
+            --accent-dark: #1976D2;
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --dark-card-hover: #2d3748;
+            --dark-text: #e2e8f0;
+            --dark-text-light: #94a3b8;
+            --dark-border: #334155;
+            --dark-sidebar: #111827;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            --sidebar-width: 280px;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--dark-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Enhanced Sidebar with Dark Glassmorphism */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--dark-sidebar) 0%, #0f172a 100%);
+            color: var(--dark-text);
+            padding: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-right: 1px solid var(--dark-border);
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjgwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAyODAgMTAwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iLTUwIiByPSIxMDAiIGZpbGw9InJnYmEoNzYsMTc1LDgwLDAuMDUpIi8+CjxjaXJjbGUgY3g9Ii0zMCIgY3k9IjMwMCIgcj0iMTUwIiBmaWxsPSJyZ2JhKDI1NSwxOTMsMzAsMC4wMykiLz4KPGNpcmNsZSBjeD0iMjUwIiBjeT0iNzAwIiByPSIxMjAiIGZpbGw9InJnYmEoNTksMTMwLDI0NiwwLjA0KSIvPgo8L3N2Zz4=');
+            z-index: -1;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 0 25px 25px;
+            border-bottom: 1px solid var(--dark-border);
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header i {
+            background: rgba(76, 175, 80, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--primary);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-left: 15px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 10px 0;
+        }
+
+        .sidebar-menu li {
+            padding: 12px 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin: 5px 15px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-menu li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: rgba(76, 175, 80, 0.15);
+            transition: width 0.3s;
+        }
+
+        .sidebar-menu li:hover::before {
+            width: 100%;
+        }
+
+        .sidebar-menu li:hover {
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu li.active {
+            background: rgba(76, 175, 80, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-menu li.active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 50%;
+            background: var(--primary);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .sidebar-menu a {
+            color: var(--dark-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-menu i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        /* Enhanced Main Content with Dark Glassmorphism */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: var(--dark-bg);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            background: var(--dark-card);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--dark-border);
+        }
+
+        .user-info img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 3px solid var(--primary);
+        }
+
+        /* Enhanced Dashboard Cards with Dark Glassmorphism */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: var(--dark-card-hover);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon.primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        .card-icon.secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+        }
+
+        .card-icon.danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        .card-icon.info {
+            background: linear-gradient(135deg, var(--info), #2563eb);
+        }
+
+        .card-icon.accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+
+        .card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .card p {
+            color: var(--dark-text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .card .card-trend {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .card .card-trend.up {
+            color: var(--success);
+        }
+
+        .card .card-trend.down {
+            color: var(--danger);
+        }
+
+        /* Enhanced Content Sections with Dark Glassmorphism */
+        .content-section {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .section-header h2 {
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626, var(--danger));
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, var(--secondary-dark), var(--secondary));
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+        }
+
+        /* Enhanced Form Styles for Dark Mode */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--dark-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--dark-card);
+            color: var(--dark-text);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+            background: var(--dark-card-hover);
+        }
+
+        .form-control::placeholder {
+            color: var(--dark-text-light);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Enhanced Table Styles for Dark Mode */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px var(--dark-border);
+        }
+
+        .table th, .table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .table th {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(56, 142, 60, 0.2));
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .table th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .table tr {
+            transition: all 0.2s;
+            background: var(--dark-card);
+        }
+
+        .table tr:hover {
+            background-color: rgba(76, 175, 80, 0.1);
+            transform: scale(1.005);
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .badge-success {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .badge-info {
+            background-color: rgba(59, 130, 246, 0.15);
+            color: var(--info);
+        }
+
+        .badge-accent {
+            background-color: rgba(33, 150, 243, 0.15);
+            color: var(--accent);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, var(--info), #2563eb);
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--success), #10b981);
+        }
+
+        .view-btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+
+        /* Enhanced Tabs for Dark Mode */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--dark-border);
+            margin-bottom: 25px;
+            background: var(--dark-card);
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+        }
+
+        .tab {
+            padding: 14px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+            color: var(--dark-text);
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Category Colors */
+        .category-fv {
+            color: var(--danger);
+            font-weight: 500;
+        }
+
+        .category-de {
+            color: var(--info);
+            font-weight: 500;
+        }
+
+        .category-pb {
+            color: var(--warning);
+            font-weight: 500;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Settings Grid */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .setting-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .setting-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .setting-card h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        /* Back Button */
+        .back-btn {
+            background: linear-gradient(135deg, #475569, #64748b);
+            color: white;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, #64748b, #475569);
+        }
+
+        /* Custom Checkbox for Dark Mode */
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-container label {
+            margin-bottom: 0;
+            cursor: pointer;
+            color: var(--dark-text);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #475569;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .top-products {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .top-products h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .product-sales {
+            color: var(--dark-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification for Dark Mode */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        .toast.info {
+            background: linear-gradient(135deg, var(--info), #2563eb);
+        }
+
+        /* Modal for Dark Mode */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+            border: 1px solid var(--dark-border);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .modal-header h2 {
+            color: var(--dark-text);
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-text-light);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--dark-text);
+        }
+
+        /* Payment History Enhancements for Dark Mode */
+        .payment-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .payment-id {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .payment-amount {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .payment-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .payment-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payment-label {
+            font-size: 0.8rem;
+            color: var(--dark-text-light);
+        }
+
+        .payment-value {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        /* Category Management for Dark Mode */
+        .category-management {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .category-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: var(--dark-card);
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border: 1px solid var(--dark-border);
+        }
+
+        .category-name {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .category-count {
+            color: var(--dark-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Delivery Management Styles */
+        .delivery-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s;
+        }
+
+        .delivery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .delivery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .delivery-id {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .delivery-amount {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .delivery-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .delivery-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .delivery-label {
+            font-size: 0.8rem;
+            color: var(--dark-text-light);
+        }
+
+        .delivery-value {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        /* Website Content Management */
+        .content-management {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .content-editor {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+        }
+
+        .content-preview {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .preview-header {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        /* Delivery Partner Management */
+        .delivery-partner-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s;
+        }
+
+        .delivery-partner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .delivery-partner-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .delivery-partner-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            overflow: hidden;
+        }
+
+        .delivery-partner-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .delivery-partner-info {
+            flex: 1;
+        }
+
+        .delivery-partner-name {
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 1.1rem;
+        }
+
+        .delivery-partner-id {
+            color: var(--dark-text-light);
+            font-size: 0.9rem;
+        }
+
+        .delivery-partner-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .delivery-partner-detail {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .delivery-partner-label {
+            font-size: 0.8rem;
+            color: var(--dark-text-light);
+        }
+
+        .delivery-partner-value {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        /* Photo Upload */
+        .photo-upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+            background: var(--dark-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .photo-preview:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-preview i {
+            font-size: 2.5rem;
+            color: var(--dark-text-light);
+        }
+
+        .photo-upload-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: var(--dark-card);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--dark-border);
+        }
+
+        .photo-upload-label:hover {
+            background: var(--dark-card-hover);
+            border-color: var(--accent);
+        }
+
+        .photo-upload-input {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-management {
+                grid-template-columns: 1fr;
+            }
+
+            .delivery-details {
+                grid-template-columns: 1fr;
+            }
+
+            .delivery-partner-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                overflow: visible;
+            }
+            
+            .sidebar-header h2, .sidebar-menu span {
+                display: none;
+            }
+            
+            .sidebar-menu li {
+                margin: 5px 10px;
+                padding: 15px;
+                display: flex;
+                justify-content: center;
+            }
+            
+            .sidebar-menu i {
+                margin-right: 0;
+            }
+            
+            .sidebar-header {
+                justify-content: center;
+                padding: 0 10px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+            
+            .payment-details {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Product List Tabs */
+        .product-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .product-tab {
+            padding: 10px 20px;
+            background: var(--dark-card);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid var(--dark-border);
+        }
+
+        .product-tab:hover {
+            background: var(--dark-card-hover);
+        }
+
+        .product-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Confirm Action</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div id="modalBody">
+                Are you sure you want to proceed?
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-danger" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Delivery Partner Modal -->
+    <div id="addPartnerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Delivery Partner</h2>
+                <button class="close-modal" id="closePartnerModal">&times;</button>
+            </div>
+            <form id="addPartnerForm">
+                <div class="photo-upload-container">
+                    <div class="photo-preview" id="partner-photo-preview">
+                        <i class="fas fa-user" id="partner-photo-preview-icon"></i>
+                    </div>
+                    <label class="photo-upload-label">
+                        <i class="fas fa-camera"></i>
+                        <span>Upload Profile Photo</span>
+                        <input type="file" id="partner-photo-upload" class="photo-upload-input" accept="image/*">
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partner-name">Full Name</label>
+                    <input type="text" id="partner-name" class="form-control" placeholder="Enter full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partner-email">Email Address</label>
+                    <input type="email" id="partner-email" class="form-control" placeholder="Enter email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partner-phone">Phone Number</label>
+                    <input type="tel" id="partner-phone" class="form-control" placeholder="Enter phone number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partner-vehicle">Vehicle Type</label>
+                    <select id="partner-vehicle" class="form-control" required>
+                        <option value="">Select Vehicle Type</option>
+                        <option value="bike">Motorcycle</option>
+                        <option value="scooter">Scooter</option>
+                        <option value="bicycle">Bicycle</option>
+                        <option value="car">Car</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partner-vehicle-number">Vehicle Number</label>
+                    <input type="text" id="partner-vehicle-number" class="form-control" placeholder="Enter vehicle number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partner-license">License Number</label>
+                    <input type="text" id="partner-license" class="form-control" placeholder="Enter license number" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partner-area">Delivery Area</label>
+                    <input type="text" id="partner-area" class="form-control" placeholder="Enter delivery area" required>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-danger" id="cancelPartnerBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Partner</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-store fa-2x"></i>
+                <h2>FreshMart Admin</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-page="dashboard"><a href="#"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                <li data-page="add-products"><a href="#"><i class="fas fa-plus-circle"></i> <span>Add Products</span></a></li>
+                <li data-page="product-list"><a href="#"><i class="fas fa-list"></i> <span>Product List</span></a></li>
+                <li data-page="delete-products"><a href="#"><i class="fas fa-trash"></i> <span>Delete Products</span></a></li>
+                <li data-page="add-category"><a href="#"><i class="fas fa-tags"></i> <span>Add Category</span></a></li>
+                <li data-page="delivery-management"><a href="#"><i class="fas fa-truck"></i> <span>Delivery Management</span></a></li>
+                <li data-page="delivery-partners"><a href="#"><i class="fas fa-user-tie"></i> <span>Delivery Partners</span></a></li>
+                <li data-page="website-content"><a href="#"><i class="fas fa-globe"></i> <span>Website Content</span></a></li>
+                <li data-page="payment-history"><a href="#"><i class="fas fa-history"></i> <span>Payment History</span></a></li>
+                <li data-page="settings"><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li id="logout-btn"><a href="#"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="page-title">Admin Dashboard</h1>
+                <div class="user-info">
+                    <img src="https://i.pravatar.cc/150?img=12" alt="Admin User">
+                    <span id="admin-username">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="page-section active">
+                <!-- Stats Container -->
+                <div class="stats-container">
+                    <div class="chart-container">
+                        <div class="section-header">
+                            <h2>Revenue Overview</h2>
+                        </div>
+                        <!-- Placeholder for chart -->
+                        <div style="height: 300px; background: linear-gradient(135deg, #1e293b, #334155); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--dark-text-light);">
+                            <i class="fas fa-chart-bar fa-3x" style="opacity: 0.3;"></i>
+                            <span style="margin-left: 15px; font-size: 1.2rem;">Revenue Chart</span>
+                        </div>
+                    </div>
+                    
+                    <div class="top-products">
+                        <h3>Top Selling Products</h3>
+                        <div class="product-item">
+                            <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Organic Apples">
+                            <div class="product-info">
+                                <div class="product-name">Organic Apples</div>
+                                <div class="product-sales">142 sales</div>
+                            </div>
+                            <div class="badge badge-success">$2.99</div>
+                        </div>
+                        <div class="product-item">
+                            <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Whole Wheat Bread">
+                            <div class="product-info">
+                                <div class="product-name">Whole Wheat Bread</div>
+                                <div class="product-sales">98 sales</div>
+                            </div>
+                            <div class="badge badge-success">$3.25</div>
+                        </div>
+                        <div class="product-item">
+                            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Organic Milk">
+                            <div class="product-info">
+                                <div class="product-name">Organic Milk</div>
+                                <div class="product-sales">87 sales</div>
+                            </div>
+                            <div class="badge badge-success">$4.50</div>
+                        </div>
+                        <div class="product-item">
+                            <img src="https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Free Range Eggs">
+                            <div class="product-info">
+                                <div class="product-name">Free Range Eggs</div>
+                                <div class="product-sales">76 sales</div>
+                            </div>
+                            <div class="badge badge-success">$5.75</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon primary">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                        <h3 id="total-products">154</h3>
+                        <p>Total Products</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12% from last month</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon secondary">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>$2,845</h3>
+                        <p>Today's Revenue</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8% from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon danger">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>1,248</h3>
+                        <p>Customers</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>5% from last week</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon info">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>+12%</h3>
+                        <p>Growth</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>3% from last quarter</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon accent">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3 id="total-deliveries">42</h3>
+                        <p>Active Deliveries</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>7% from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon primary">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 id="total-partners">18</h3>
+                        <p>Delivery Partners</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2 new this week</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Recent Activities</h2>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>User</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Added new product: Organic Apples</td>
+                                <td>Admin</td>
+                                <td>10:30 AM</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Updated product: Whole Wheat Bread</td>
+                                <td>Admin</td>
+                                <td>09:45 AM</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Deleted product: Expired Milk</td>
+                                <td>Admin</td>
+                                <td>Yesterday</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Processed order #ORD-7842</td>
+                                <td>System</td>
+                                <td>Yesterday</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Assigned delivery #DL-4587 to Rajesh Kumar</td>
+                                <td>Admin</td>
+                                <td>Today</td>
+                                <td><span class="badge badge-success">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Products Section -->
+            <div id="add-products-section" class="page-section">
+                <button class="btn back-btn" id="back-from-add"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Add New Product</h2>
+                    </div>
+                    <form id="addProductForm">
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" class="form-control" placeholder="Enter product name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹)</label>
+                            <input type="number" id="productPrice" class="form-control" placeholder="Enter price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Category</label>
+                            <select id="productCategory" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <!-- Categories will be dynamically populated -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="productImage">Image URL</label>
+                            <input type="text" id="productImage" class="form-control" placeholder="Enter image URL">
+                        </div>
+                        <div class="form-group">
+                            <label for="productDescription">Description</label>
+                            <textarea id="productDescription" class="form-control" rows="3" placeholder="Enter product description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStock">Stock Quantity</label>
+                            <input type="number" id="productStock" class="form-control" placeholder="Enter stock quantity" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Add Product</button>
+                        <button type="button" id="checkProductBtn" class="btn btn-secondary"><i class="fas fa-eye"></i> Check Products</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Product List Section -->
+            <div id="product-list-section" class="page-section">
+                <button class="btn back-btn" id="back-from-list"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Product Management</h2>
+                    </div>
+                    
+                    <div class="product-tabs" id="product-tabs">
+                        <!-- Tabs will be dynamically generated here -->
+                    </div>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <!-- Products will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Delete Products Section -->
+            <div id="delete-products-section" class="page-section">
+                <button class="btn back-btn" id="back-from-delete"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Delete Products</h2>
+                    </div>
+                    <div id="deletedProductsList">
+                        <!-- Deleted products will be shown here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Category Section -->
+            <div id="add-category-section" class="page-section">
+                <button class="btn back-btn" id="back-from-category"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Category Management</h2>
+                    </div>
+                    
+                    <div class="category-management">
+                        <div>
+                            <h3>Add New Category</h3>
+                            <form id="addCategoryForm">
+                                <div class="form-group">
+                                    <label for="categoryName">Category Name</label>
+                                    <input type="text" id="categoryName" class="form-control" placeholder="Enter category name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="categoryIcon">Category Icon (Font Awesome class)</label>
+                                    <input type="text" id="categoryIcon" class="form-control" placeholder="e.g., fas fa-apple-alt" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Category</button>
+                            </form>
+                        </div>
+                        
+                        <div>
+                            <h3>Existing Categories</h3>
+                            <div class="category-list" id="categoryList">
+                                <!-- Categories will be listed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Management Section -->
+            <div id="delivery-management-section" class="page-section">
+                <button class="btn back-btn" id="back-from-delivery"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Delivery Management</h2>
+                        <button class="btn btn-primary" id="refresh-deliveries"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active" data-tab="all-deliveries">All Deliveries</div>
+                        <div class="tab" data-tab="pending-deliveries">Pending</div>
+                        <div class="tab" data-tab="active-deliveries">Active</div>
+                        <div class="tab" data-tab="completed-deliveries">Completed</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-all-deliveries">
+                        <div id="deliveriesList">
+                            <!-- Deliveries will be dynamically added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Partners Section -->
+            <div id="delivery-partners-section" class="page-section">
+                <button class="btn back-btn" id="back-from-partners"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Delivery Partners Management</h2>
+                        <button class="btn btn-primary" id="add-delivery-partner"><i class="fas fa-plus"></i> Add Partner</button>
+                    </div>
+                    
+                    <div id="deliveryPartnersList">
+                        <!-- Delivery partners will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website Content Section -->
+            <div id="website-content-section" class="page-section">
+                <button class="btn back-btn" id="back-from-website"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Website Content Management</h2>
+                    </div>
+                    
+                    <div class="tabs">
+                        <div class="tab active" data-tab="home-content">Home Page</div>
+                        <div class="tab" data-tab="about-content">About Page</div>
+                        <div class="tab" data-tab="contact-content">Contact Page</div>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-home-content">
+                        <div class="content-management">
+                            <div class="content-editor">
+                                <h3>Edit Home Page Content</h3>
+                                <form id="homeContentForm">
+                                    <div class="form-group">
+                                        <label for="homeTitle">Page Title</label>
+                                        <input type="text" id="homeTitle" class="form-control" placeholder="Enter page title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homeSubtitle">Subtitle</label>
+                                        <input type="text" id="homeSubtitle" class="form-control" placeholder="Enter subtitle">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homeBannerImage">Banner Image URL</label>
+                                        <input type="text" id="homeBannerImage" class="form-control" placeholder="Enter banner image URL">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homeFeaturedText">Featured Text</label>
+                                        <textarea id="homeFeaturedText" class="form-control" rows="4" placeholder="Enter featured text"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homePromoText">Promotional Text</label>
+                                        <textarea id="homePromoText" class="form-control" rows="3" placeholder="Enter promotional text"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homeButton1Text">Button 1 Text</label>
+                                        <input type="text" id="homeButton1Text" class="form-control" placeholder="Enter button text">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homeButton1Link">Button 1 Link</label>
+                                        <input type="text" id="homeButton1Link" class="form-control" placeholder="Enter button link">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homeButton2Text">Button 2 Text</label>
+                                        <input type="text" id="homeButton2Text" class="form-control" placeholder="Enter button text">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="homeButton2Link">Button 2 Link</label>
+                                        <input type="text" id="homeButton2Link" class="form-control" placeholder="Enter button link">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Home Page</button>
+                                </form>
+                            </div>
+                            <div class="content-preview">
+                                <div class="preview-header">
+                                    <h3>Home Page Preview</h3>
+                                </div>
+                                <div id="homePreview">
+                                    <!-- Home page preview will be dynamically generated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-about-content">
+                        <div class="content-management">
+                            <div class="content-editor">
+                                <h3>Edit About Page Content</h3>
+                                <form id="aboutContentForm">
+                                    <div class="form-group">
+                                        <label for="aboutTitle">Page Title</label>
+                                        <input type="text" id="aboutTitle" class="form-control" placeholder="Enter page title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutSubtitle">Subtitle</label>
+                                        <input type="text" id="aboutSubtitle" class="form-control" placeholder="Enter subtitle">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutImage">About Image URL</label>
+                                        <input type="text" id="aboutImage" class="form-control" placeholder="Enter about image URL">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutContent">About Content</label>
+                                        <textarea id="aboutContent" class="form-control" rows="8" placeholder="Enter about content"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutMission">Mission Statement</label>
+                                        <textarea id="aboutMission" class="form-control" rows="3" placeholder="Enter mission statement"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutVision">Vision Statement</label>
+                                        <textarea id="aboutVision" class="form-control" rows="3" placeholder="Enter vision statement"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutTeamTitle">Team Section Title</label>
+                                        <input type="text" id="aboutTeamTitle" class="form-control" placeholder="Enter team section title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="aboutTeamDescription">Team Description</label>
+                                        <textarea id="aboutTeamDescription" class="form-control" rows="3" placeholder="Enter team description"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save About Page</button>
+                                </form>
+                            </div>
+                            <div class="content-preview">
+                                <div class="preview-header">
+                                    <h3>About Page Preview</h3>
+                                </div>
+                                <div id="aboutPreview">
+                                    <!-- About page preview will be dynamically generated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-contact-content">
+                        <div class="content-management">
+                            <div class="content-editor">
+                                <h3>Edit Contact Page Content</h3>
+                                <form id="contactContentForm">
+                                    <div class="form-group">
+                                        <label for="contactTitle">Page Title</label>
+                                        <input type="text" id="contactTitle" class="form-control" placeholder="Enter page title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactSubtitle">Subtitle</label>
+                                        <input type="text" id="contactSubtitle" class="form-control" placeholder="Enter subtitle">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactAddress">Address</label>
+                                        <textarea id="contactAddress" class="form-control" rows="3" placeholder="Enter address"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactPhone">Phone Number</label>
+                                        <input type="text" id="contactPhone" class="form-control" placeholder="Enter phone number">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactEmail">Email Address</label>
+                                        <input type="email" id="contactEmail" class="form-control" placeholder="Enter email address">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactMapEmbed">Map Embed Code</label>
+                                        <textarea id="contactMapEmbed" class="form-control" rows="4" placeholder="Enter map embed code"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactFormTitle">Contact Form Title</label>
+                                        <input type="text" id="contactFormTitle" class="form-control" placeholder="Enter contact form title">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactFormDescription">Contact Form Description</label>
+                                        <textarea id="contactFormDescription" class="form-control" rows="3" placeholder="Enter contact form description"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Contact Page</button>
+                                </form>
+                            </div>
+                            <div class="content-preview">
+                                <div class="preview-header">
+                                    <h3>Contact Page Preview</h3>
+                                </div>
+                                <div id="contactPreview">
+                                    <!-- Contact page preview will be dynamically generated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment History Section -->
+            <div id="payment-history-section" class="page-section">
+                <button class="btn back-btn" id="back-from-payment"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Payment History</h2>
+                    </div>
+                    
+                    <div id="paymentHistoryList">
+                        <!-- Payment cards will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings-section" class="page-section">
+                <button class="btn back-btn" id="back-from-settings"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Settings</h2>
+                    </div>
+                    
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3>Store Information</h3>
+                            <div class="form-group">
+                                <label for="storeName">Store Name</label>
+                                <input type="text" id="storeName" class="form-control" value="FreshMart" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="storeEmail">Email</label>
+                                <input type="email" id="storeEmail" class="form-control" value="contact@freshmart.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="storePhone">Phone</label>
+                                <input type="tel" id="storePhone" class="form-control" value="+1 (555) 123-4567" required>
+                            </div>
+                            <button class="btn btn-primary" id="updateStoreBtn"><i class="fas fa-save"></i> Update Store Info</button>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3>Security</h3>
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" class="form-control" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" class="form-control" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm new password">
+                            </div>
+                            <button class="btn btn-primary" id="changePasswordBtn"><i class="fas fa-key"></i> Change Password</button>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h3>Notifications</h3>
+                            <div class="checkbox-container">
+                                <label for="emailNotifications">Email Notifications</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="checkbox-container">
+                                <label for="lowStockAlerts">Low Stock Alerts</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="lowStockAlerts" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="checkbox-container">
+                                <label for="orderNotifications">Order Notifications</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="orderNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <div class="checkbox-container">
+                                <label for="deliveryNotifications">Delivery Notifications</label>
+                                <label class="switch">
+                                    <input type="checkbox" id="deliveryNotifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <button class="btn btn-primary" id="savePreferencesBtn"><i class="fas fa-bell"></i> Save Preferences</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ✅ Enhanced Product Data Management
+        let products = JSON.parse(localStorage.getItem("freshmart-products")) || [
+            { id: 1, name: "Fresh Apples", category: "fv", price: 2.99, image: "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Fresh organic apples", stock: 50, status: "In Stock" },
+            { id: 2, name: "Organic Milk", category: "de", price: 4.50, image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Fresh organic milk", stock: 30, status: "In Stock" },
+            { id: 3, name: "Whole Wheat Bread", category: "pb", price: 3.25, image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60", description: "Fresh whole wheat bread", stock: 5, status: "Low Stock" },
+        ];
+
+        // ✅ Category Data Management
+        let categories = JSON.parse(localStorage.getItem("freshmart-categories")) || [
+            { id: "fv", name: "Fruits & Vegetables", icon: "fas fa-apple-alt" },
+            { id: "de", name: "Dairy & Eggs", icon: "fas fa-cheese" },
+            { id: "pb", name: "Pantry & Bakery", icon: "fas fa-bread-slice" }
+        ];
+
+        // ✅ Deleted Products
+        let deletedProducts = JSON.parse(localStorage.getItem("freshmart-deleted-products")) || [];
+
+        // ✅ Payment History Data
+        let payments = JSON.parse(localStorage.getItem("freshmart-payments")) || [
+            { id: "ORD-7842", customer: "John Smith", date: "May 15, 2023", amount: 64.50, status: "Completed" },
+            { id: "ORD-7841", customer: "Sarah Johnson", date: "May 14, 2023", amount: 32.75, status: "Completed" },
+            { id: "ORD-7840", customer: "Michael Brown", date: "May 14, 2023", amount: 128.20, status: "Pending" },
+            { id: "ORD-7839", customer: "Emily Davis", date: "May 13, 2023", amount: 45.90, status: "Completed" }
+        ];
+
+        // ✅ Delivery Data
+        let deliveries = JSON.parse(localStorage.getItem("freshmart-deliveries")) || [
+            { 
+                id: "ORD-7842", 
+                customer: "Priya Sharma", 
+                phone: "+91 98765 43210",
+                address: "25-8-34, Gandhi Road, Near RTC Bus Stand, Tirupati", 
+                amount: "₹1,245", 
+                status: "pending", 
+                time: "30-40 min",
+                items: [
+                    { name: "Organic Apples", quantity: 2, price: "₹240" },
+                    { name: "Whole Wheat Bread", quantity: 1, price: "₹45" },
+                    { name: "Organic Milk", quantity: 1, price: "₹60" },
+                    { name: "Free Range Eggs", quantity: 1, price: "₹90" }
+                ],
+                mapLink: "https://maps.google.com/?q=25-8-34+Gandhi+Road+Tirupati",
+                assignedTo: "DP-7842"
+            },
+            { 
+                id: "ORD-7841", 
+                customer: "Rahul Verma", 
+                phone: "+91 87654 32109",
+                address: "14-2-18, MG Road, Opposite Bank of India, Tirupati", 
+                amount: "₹845", 
+                status: "picked", 
+                time: "15-25 min",
+                items: [
+                    { name: "Basmati Rice", quantity: 1, price: "₹120" },
+                    { name: "Toor Dal", quantity: 1, price: "₹85" },
+                    { name: "Cooking Oil", quantity: 1, price: "₹180" }
+                ],
+                mapLink: "https://maps.google.com/?q=14-2-18+MG+Road+Tirupati",
+                assignedTo: "DP-7842"
+            },
+            { 
+                id: "ORD-7840", 
+                customer: "Anjali Singh", 
+                phone: "+91 76543 21098",
+                address: "7-1-42, Renigunta Road, Near Apollo Hospital, Tirupati", 
+                amount: "₹1,520", 
+                status: "pending", 
+                time: "40-50 min",
+                items: [
+                    { name: "Fresh Vegetables Pack", quantity: 1, price: "₹350" },
+                    { name: "Chicken Breast", quantity: 1, price: "₹280" },
+                    { name: "Spices Set", quantity: 1, price: "₹450" }
+                ],
+                mapLink: "https://maps.google.com/?q=7-1-42+Renigunta+Road+Tirupati",
+                assignedTo: ""
+            }
+        ];
+
+        // ✅ Delivery Partners Data
+        let deliveryPartners = JSON.parse(localStorage.getItem("freshmart-delivery-partners")) || [
+            {
+                id: "DP-7842",
+                name: "Rajesh Kumar",
+                email: "rajesh.kumar@freshmart.com",
+                phone: "+91 98765 43210",
+                vehicleType: "bike",
+                vehicleNumber: "TS09 AB 1234",
+                licenseNumber: "DL0420134567890",
+                deliveryArea: "Tirupati",
+                status: "active",
+                rating: 4.8,
+                totalDeliveries: 1247,
+                photo: ""
+            },
+            {
+                id: "DP-7843",
+                name: "Suresh Reddy",
+                email: "suresh.reddy@freshmart.com",
+                phone: "+91 87654 32109",
+                vehicleType: "scooter",
+                vehicleNumber: "AP03 CD 5678",
+                licenseNumber: "DL0520145678901",
+                deliveryArea: "Tirupati",
+                status: "active",
+                rating: 4.6,
+                totalDeliveries: 892,
+                photo: ""
+            }
+        ];
+
+        // ✅ Website Content Data
+        let websiteContent = JSON.parse(localStorage.getItem("freshmart-website-content")) || {
+            home: {
+                title: "FreshMart - Your Fresh Grocery Store",
+                subtitle: "Fresh & Healthy Groceries Delivered to Your Doorstep",
+                bannerImage: "https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                featuredText: "Welcome to FreshMart, your one-stop destination for fresh and healthy groceries. We deliver the finest quality products right to your doorstep.",
+                promoText: "Get 10% off on your first order! Use code: FRESH10",
+                button1Text: "Shop Now",
+                button1Link: "products.html",
+                button2Text: "Learn More",
+                button2Link: "about.html"
+            },
+            about: {
+                title: "About FreshMart",
+                subtitle: "Our Story of Freshness and Quality",
+                image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                content: "FreshMart was founded in 2020 with a simple mission: to make fresh, healthy groceries accessible to everyone. We work directly with local farmers and trusted suppliers to bring you the best quality products at affordable prices.",
+                mission: "To provide fresh, healthy, and affordable groceries to every household while supporting local farmers and sustainable practices.",
+                vision: "To become the most trusted and preferred online grocery platform in the region, known for quality, reliability, and exceptional customer service.",
+                teamTitle: "Meet Our Team",
+                teamDescription: "Our dedicated team works tirelessly to ensure you receive the freshest products with the best service."
+            },
+            contact: {
+                title: "Contact Us",
+                subtitle: "We'd Love to Hear From You",
+                address: "123 Fresh Street, Grocery District, FreshCity, FC 12345",
+                phone: "+1 (555) 123-4567",
+                email: "contact@freshmart.com",
+                mapEmbed: '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.987654321098!2d77.12345678901234!3d12.345678901234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTLCsDIwJzQ0LjQiTiA3N8KwMDcnMjguNCJF!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>',
+                formTitle: "Send Us a Message",
+                formDescription: "Have questions or feedback? We'd love to hear from you. Send us a message and we'll respond as soon as possible."
+            }
+        };
+
+        // ✅ Toast Notification System
+        function showToast(message, type = "success") {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000);
+        }
+
+        // ✅ Confirmation Modal System
+        let currentAction = null;
+        
+        function showConfirmationModal(title, message, confirmCallback) {
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalBody").textContent = message;
+            document.getElementById("confirmationModal").classList.add("active");
+            
+            currentAction = confirmCallback;
+        }
+        
+        document.getElementById("closeModal").addEventListener("click", () => {
+            document.getElementById("confirmationModal").classList.remove("active");
+        });
+        
+        document.getElementById("modalCancel").addEventListener("click", () => {
+            document.getElementById("confirmationModal").classList.remove("active");
+        });
+        
+        document.getElementById("modalConfirm").addEventListener("click", () => {
+            if (currentAction) {
+                currentAction();
+            }
+            document.getElementById("confirmationModal").classList.remove("active");
+        });
+
+        // ✅ Helper Functions
+        function saveProducts() {
+            localStorage.setItem("freshmart-products", JSON.stringify(products));
+            localStorage.setItem("freshmart-categories", JSON.stringify(categories));
+            localStorage.setItem("freshmart-deleted-products", JSON.stringify(deletedProducts));
+            localStorage.setItem("freshmart-payments", JSON.stringify(payments));
+            updateDashboardStats();
+            updateCustomerPage(); // Update the customer page as well
+        }
+        
+        function saveDeliveries() {
+            localStorage.setItem("freshmart-deliveries", JSON.stringify(deliveries));
+            localStorage.setItem("freshmart-delivery-partners", JSON.stringify(deliveryPartners));
+            updateDashboardStats();
+        }
+        
+        function saveWebsiteContent() {
+            localStorage.setItem("freshmart-website-content", JSON.stringify(websiteContent));
+            updateCustomerPage(); // Update the customer page with new website content
+        }
+        
+        function getCategoryName(code) {
+            const category = categories.find(c => c.id === code);
+            return category ? category.name : "Unknown";
+        }
+
+        function getCategoryIcon(code) {
+            const category = categories.find(c => c.id === code);
+            return category ? category.icon : "fas fa-question";
+        }
+        
+        function updateDashboardStats() {
+            const totalProductsElement = document.getElementById("total-products");
+            if (totalProductsElement) {
+                totalProductsElement.textContent = products.length;
+            }
+            
+            const totalDeliveriesElement = document.getElementById("total-deliveries");
+            if (totalDeliveriesElement) {
+                const activeDeliveries = deliveries.filter(d => d.status === "pending" || d.status === "picked" || d.status === "out").length;
+                totalDeliveriesElement.textContent = activeDeliveries;
+            }
+            
+            const totalPartnersElement = document.getElementById("total-partners");
+            if (totalPartnersElement) {
+                const activePartners = deliveryPartners.filter(p => p.status === "active").length;
+                totalPartnersElement.textContent = activePartners;
+            }
+        }
+
+        // ✅ Update Customer Page
+        function updateCustomerPage() {
+            // This function would update the customer-facing page
+            // For now, we'll just log that products have been updated
+            console.log("Products updated. Customer page should refresh.");
+        }
+
+        // ✅ Load Admin Username
+        function loadAdminUsername() {
+            const storedUser = localStorage.getItem("customer");
+            if (storedUser) {
+                const user = JSON.parse(storedUser);
+                document.getElementById("admin-username").textContent = user.email;
+            } else {
+                // If no user, redirect to login page
+                window.location.href = 'login.html';
+            }
+        }
+
+        // ✅ Render Product Tabs
+        function renderProductTabs() {
+            const tabsContainer = document.getElementById("product-tabs");
+            if (!tabsContainer) return;
+            
+            tabsContainer.innerHTML = "";
+            
+            // Add "All" tab
+            const allTab = document.createElement("div");
+            allTab.className = "product-tab active";
+            allTab.textContent = "All Products";
+            allTab.dataset.category = "all";
+            tabsContainer.appendChild(allTab);
+            
+            // Add category tabs
+            categories.forEach(cat => {
+                const tab = document.createElement("div");
+                tab.className = "product-tab";
+                tab.textContent = cat.name;
+                tab.dataset.category = cat.id;
+                tabsContainer.appendChild(tab);
+            });
+            
+            // Add event listeners
+            document.querySelectorAll(".product-tab").forEach(tab => {
+                tab.addEventListener("click", () => {
+                    document.querySelectorAll(".product-tab").forEach(t => t.classList.remove("active"));
+                    tab.classList.add("active");
+                    
+                    const category = tab.dataset.category;
+                    renderProductsTable(category);
+                });
+            });
+        }
+
+        // ✅ Render Product List in Admin with Category Filtering
+        function renderProductsTable(filter = "all") {
+            const tableBody = document.getElementById("productsTableBody");
+            if (!tableBody) return;
+            tableBody.innerHTML = "";
+
+            const filteredProducts = filter === "all" 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            if (filteredProducts.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: var(--dark-text-light);">No products found</td></tr>`;
+                return;
+            }
+
+            filteredProducts.forEach(p => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>#${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>${getCategoryName(p.category)}</td>
+                    <td>$${p.price.toFixed(2)}</td>
+                    <td>${p.stock}</td>
+                    <td><span class="badge ${p.stock > 10 ? 'badge-success' : 'badge-warning'}">${p.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn check-btn" onclick="checkProduct('${p.category}')"><i class="fas fa-eye"></i> Check</button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
+                    </td>`;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // ✅ Render Category Dropdown
+        function renderCategoryDropdown() {
+            const dropdown = document.getElementById("productCategory");
+            if (!dropdown) return;
+            
+            dropdown.innerHTML = '<option value="">Select Category</option>';
+            categories.forEach(cat => {
+                const option = document.createElement("option");
+                option.value = cat.id;
+                option.textContent = cat.name;
+                dropdown.appendChild(option);
+            });
+        }
+
+        // ✅ Render Category List
+        function renderCategoryList() {
+            const categoryList = document.getElementById("categoryList");
+            if (!categoryList) return;
+            
+            categoryList.innerHTML = "";
+            
+            if (categories.length === 0) {
+                categoryList.innerHTML = `<p style="text-align: center; color: var(--dark-text-light);">No categories added yet</p>`;
+                return;
+            }
+            
+            categories.forEach(cat => {
+                const productCount = products.filter(p => p.category === cat.id).length;
+                
+                const categoryItem = document.createElement("div");
+                categoryItem.className = "category-item";
+                categoryItem.innerHTML = `
+                    <div>
+                        <div class="category-name"><i class="${cat.icon}"></i> ${cat.name}</div>
+                        <div class="category-count">${productCount} products</div>
+                    </div>
+                    <button class="btn btn-danger" onclick="deleteCategory('${cat.id}')"><i class="fas fa-trash"></i></button>
+                `;
+                categoryList.appendChild(categoryItem);
+            });
+        }
+
+        // ✅ Render Deleted Products
+        function renderDeletedProducts() {
+            const deletedList = document.getElementById("deletedProductsList");
+            if (!deletedList) return;
+            
+            deletedList.innerHTML = "";
+            
+            if (deletedProducts.length === 0) {
+                deletedList.innerHTML = `<p style="text-align: center; color: var(--dark-text-light);">No deleted products</p>`;
+                return;
+            }
+            
+            deletedProducts.forEach(p => {
+                const productCard = document.createElement("div");
+                productCard.className = "payment-card";
+                productCard.innerHTML = `
+                    <div class="payment-header">
+                        <div class="payment-id">#${p.id}</div>
+                        <div class="payment-amount">$${p.price.toFixed(2)}</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="payment-detail">
+                            <span class="payment-label">Product Name</span>
+                            <span class="payment-value">${p.name}</span>
+                        </div>
+                        <div class="payment-detail">
+                            <span class="payment-label">Category</span>
+                            <span class="payment-value">${getCategoryName(p.category)}</span>
+                        </div>
+                        <div class="payment-detail">
+                            <span class="payment-label">Deleted On</span>
+                            <span class="payment-value">${p.deletedDate || "Unknown"}</span>
+                        </div>
+                        <div class="payment-detail">
+                            <span class="payment-label">Status</span>
+                            <span class="badge badge-danger">Deleted</span>
+                        </div>
+                    </div>
+                `;
+                deletedList.appendChild(productCard);
+            });
+        }
+
+        // ✅ Render Payment History
+        function renderPaymentHistory() {
+            const paymentList = document.getElementById("paymentHistoryList");
+            if (!paymentList) return;
+            
+            paymentList.innerHTML = "";
+            
+            payments.forEach(payment => {
+                const paymentCard = document.createElement("div");
+                paymentCard.className = "payment-card";
+                paymentCard.innerHTML = `
+                    <div class="payment-header">
+                        <div class="payment-id">${payment.id}</div>
+                        <div class="payment-amount">$${payment.amount.toFixed(2)}</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="payment-detail">
+                            <span class="payment-label">Customer</span>
+                            <span class="payment-value">${payment.customer}</span>
+                        </div>
+                        <div class="payment-detail">
+                            <span class="payment-label">Date</span>
+                            <span class="payment-value">${payment.date}</span>
+                        </div>
+                        <div class="payment-detail">
+                            <span class="payment-label">Status</span>
+                            <span class="badge ${payment.status === 'Completed' ? 'badge-success' : 'badge-warning'}">${payment.status}</span>
+                        </div>
+                    </div>
+                `;
+                paymentList.appendChild(paymentCard);
+            });
+        }
+
+        // ✅ Render Deliveries
+        function renderDeliveries(filter = "all") {
+            const deliveriesList = document.getElementById("deliveriesList");
+            if (!deliveriesList) return;
+            
+            deliveriesList.innerHTML = "";
+            
+            let filteredDeliveries = deliveries;
+            if (filter === "pending-deliveries") {
+                filteredDeliveries = deliveries.filter(d => d.status === "pending");
+            } else if (filter === "active-deliveries") {
+                filteredDeliveries = deliveries.filter(d => d.status === "picked" || d.status === "out");
+            } else if (filter === "completed-deliveries") {
+                filteredDeliveries = deliveries.filter(d => d.status === "delivered");
+            }
+            
+            if (filteredDeliveries.length === 0) {
+                deliveriesList.innerHTML = `<p style="text-align: center; padding: 30px; color: var(--dark-text-light);"><i class="fas fa-box-open fa-2x" style="margin-bottom: 15px;"></i><p>No deliveries found</p></p>`;
+                return;
+            }
+            
+            filteredDeliveries.forEach(delivery => {
+                let statusClass = "badge-warning";
+                let statusText = "Pending";
+                
+                if (delivery.status === "picked") {
+                    statusClass = "badge-info";
+                    statusText = "Picked Up";
+                } else if (delivery.status === "out") {
+                    statusClass = "badge-accent";
+                    statusText = "Out for Delivery";
+                } else if (delivery.status === "delivered") {
+                    statusClass = "badge-success";
+                    statusText = "Delivered";
+                }
+                
+                const deliveryCard = document.createElement("div");
+                deliveryCard.className = "delivery-card";
+                deliveryCard.innerHTML = `
+                    <div class="delivery-header">
+                        <div class="delivery-id">${delivery.id}</div>
+                        <div class="delivery-amount">${delivery.amount}</div>
+                    </div>
+                    <div class="delivery-details">
+                        <div class="delivery-detail">
+                            <span class="delivery-label">Customer</span>
+                            <span class="delivery-value">${delivery.customer}</span>
+                        </div>
+                        <div class="delivery-detail">
+                            <span class="delivery-label">Phone</span>
+                            <span class="delivery-value">${delivery.phone}</span>
+                        </div>
+                        <div class="delivery-detail">
+                            <span class="delivery-label">Address</span>
+                            <span class="delivery-value">${delivery.address}</span>
+                        </div>
+                        <div class="delivery-detail">
+                            <span class="delivery-label">Status</span>
+                            <span class="badge ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="delivery-detail">
+                            <span class="delivery-label">Estimated Time</span>
+                            <span class="delivery-value">${delivery.time}</span>
+                        </div>
+                        <div class="delivery-detail">
+                            <span class="delivery-label">Assigned To</span>
+                            <span class="delivery-value">${delivery.assignedTo || "Not Assigned"}</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        ${delivery.status !== "delivered" ? 
+                            `<button class="btn btn-success" onclick="updateDeliveryStatus('${delivery.id}', '${delivery.status === "pending" ? "picked" : delivery.status === "picked" ? "out" : "delivered"}')">
+                                <i class="fas fa-${delivery.status === "pending" ? "box" : delivery.status === "picked" ? "shipping-fast" : "check"}"></i> ${delivery.status === "pending" ? "Pick Up" : delivery.status === "picked" ? "Out for Delivery" : "Deliver"}
+                            </button>` : 
+                            ""
+                        }
+                        <button class="btn btn-accent" onclick="assignDeliveryPartner('${delivery.id}')">
+                            <i class="fas fa-user-tie"></i> Assign Partner
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteDelivery('${delivery.id}')">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                deliveriesList.appendChild(deliveryCard);
+            });
+        }
+
+        // ✅ Render Delivery Partners
+        function renderDeliveryPartners() {
+            const partnersList = document.getElementById("deliveryPartnersList");
+            if (!partnersList) return;
+            
+            partnersList.innerHTML = "";
+            
+            if (deliveryPartners.length === 0) {
+                partnersList.innerHTML = `<p style="text-align: center; padding: 30px; color: var(--dark-text-light);"><i class="fas fa-user-tie fa-2x" style="margin-bottom: 15px;"></i><p>No delivery partners found</p></p>`;
+                return;
+            }
+            
+            deliveryPartners.forEach(partner => {
+                const partnerCard = document.createElement("div");
+                partnerCard.className = "delivery-partner-card";
+                partnerCard.innerHTML = `
+                    <div class="delivery-partner-header">
+                        <div class="delivery-partner-avatar">
+                            ${partner.photo ? `<img src="${partner.photo}" alt="${partner.name}">` : `<i class="fas fa-user"></i>`}
+                        </div>
+                        <div class="delivery-partner-info">
+                            <div class="delivery-partner-name">${partner.name}</div>
+                            <div class="delivery-partner-id">${partner.id}</div>
+                        </div>
+                        <div>
+                            <span class="badge ${partner.status === 'active' ? 'badge-success' : 'badge-danger'}">${partner.status}</span>
+                        </div>
+                    </div>
+                    <div class="delivery-partner-details">
+                        <div class="delivery-partner-detail">
+                            <span class="delivery-partner-label">Email</span>
+                            <span class="delivery-partner-value">${partner.email}</span>
+                        </div>
+                        <div class="delivery-partner-detail">
+                            <span class="delivery-partner-label">Phone</span>
+                            <span class="delivery-partner-value">${partner.phone}</span>
+                        </div>
+                        <div class="delivery-partner-detail">
+                            <span class="delivery-partner-label">Vehicle</span>
+                            <span class="delivery-partner-value">${partner.vehicleType} - ${partner.vehicleNumber}</span>
+                        </div>
+                        <div class="delivery-partner-detail">
+                            <span class="delivery-partner-label">License</span>
+                            <span class="delivery-partner-value">${partner.licenseNumber}</span>
+                        </div>
+                        <div class="delivery-partner-detail">
+                            <span class="delivery-partner-label">Delivery Area</span>
+                            <span class="delivery-partner-value">${partner.deliveryArea}</span>
+                        </div>
+                        <div class="delivery-partner-detail">
+                            <span class="delivery-partner-label">Rating</span>
+                            <span class="delivery-partner-value">${partner.rating}/5</span>
+                        </div>
+                        <div class="delivery-partner-detail">
+                            <span class="delivery-partner-label">Total Deliveries</span>
+                            <span class="delivery-partner-value">${partner.totalDeliveries}</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="editDeliveryPartner('${partner.id}')">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteDeliveryPartner('${partner.id}')">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                        <button class="btn ${partner.status === 'active' ? 'btn-warning' : 'btn-success'}" onclick="toggleDeliveryPartnerStatus('${partner.id}')">
+                            <i class="fas fa-${partner.status === 'active' ? 'pause' : 'play'}"></i> ${partner.status === 'active' ? 'Deactivate' : 'Activate'}
+                        </button>
+                    </div>
+                `;
+                partnersList.appendChild(partnerCard);
+            });
+        }
+
+        // ✅ Render Website Content Forms
+        function renderWebsiteContentForms() {
+            // Home Page Form
+            document.getElementById("homeTitle").value = websiteContent.home.title;
+            document.getElementById("homeSubtitle").value = websiteContent.home.subtitle;
+            document.getElementById("homeBannerImage").value = websiteContent.home.bannerImage;
+            document.getElementById("homeFeaturedText").value = websiteContent.home.featuredText;
+            document.getElementById("homePromoText").value = websiteContent.home.promoText;
+            document.getElementById("homeButton1Text").value = websiteContent.home.button1Text;
+            document.getElementById("homeButton1Link").value = websiteContent.home.button1Link;
+            document.getElementById("homeButton2Text").value = websiteContent.home.button2Text;
+            document.getElementById("homeButton2Link").value = websiteContent.home.button2Link;
+            
+            // About Page Form
+            document.getElementById("aboutTitle").value = websiteContent.about.title;
+            document.getElementById("aboutSubtitle").value = websiteContent.about.subtitle;
+            document.getElementById("aboutImage").value = websiteContent.about.image;
+            document.getElementById("aboutContent").value = websiteContent.about.content;
+            document.getElementById("aboutMission").value = websiteContent.about.mission;
+            document.getElementById("aboutVision").value = websiteContent.about.vision;
+            document.getElementById("aboutTeamTitle").value = websiteContent.about.teamTitle;
+            document.getElementById("aboutTeamDescription").value = websiteContent.about.teamDescription;
+            
+            // Contact Page Form
+            document.getElementById("contactTitle").value = websiteContent.contact.title;
+            document.getElementById("contactSubtitle").value = websiteContent.contact.subtitle;
+            document.getElementById("contactAddress").value = websiteContent.contact.address;
+            document.getElementById("contactPhone").value = websiteContent.contact.phone;
+            document.getElementById("contactEmail").value = websiteContent.contact.email;
+            document.getElementById("contactMapEmbed").value = websiteContent.contact.mapEmbed;
+            document.getElementById("contactFormTitle").value = websiteContent.contact.formTitle;
+            document.getElementById("contactFormDescription").value = websiteContent.contact.formDescription;
+            
+            // Update Previews
+            updateWebsitePreviews();
+        }
+
+        // ✅ Update Website Previews
+        function updateWebsitePreviews() {
+            // Home Page Preview
+            const homePreview = document.getElementById("homePreview");
+            if (homePreview) {
+                homePreview.innerHTML = `
+                    <h3>${websiteContent.home.title}</h3>
+                    <p><strong>${websiteContent.home.subtitle}</strong></p>
+                    <div style="margin: 15px 0;">
+                        <img src="${websiteContent.home.bannerImage}" alt="Banner" style="width: 100%; border-radius: 8px;">
+                    </div>
+                    <p>${websiteContent.home.featuredText}</p>
+                    <div style="background: var(--primary-light); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <p><strong>Special Offer:</strong> ${websiteContent.home.promoText}</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        ${websiteContent.home.button1Text ? `<button class="btn btn-primary">${websiteContent.home.button1Text}</button>` : ''}
+                        ${websiteContent.home.button2Text ? `<button class="btn btn-secondary">${websiteContent.home.button2Text}</button>` : ''}
+                    </div>
+                `;
+            }
+            
+            // About Page Preview
+            const aboutPreview = document.getElementById("aboutPreview");
+            if (aboutPreview) {
+                aboutPreview.innerHTML = `
+                    <h3>${websiteContent.about.title}</h3>
+                    <p><strong>${websiteContent.about.subtitle}</strong></p>
+                    <div style="margin: 15px 0;">
+                        <img src="${websiteContent.about.image}" alt="About" style="width: 100%; border-radius: 8px;">
+                    </div>
+                    <p>${websiteContent.about.content}</p>
+                    <div style="background: var(--dark-card-hover); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <h4>Our Mission</h4>
+                        <p>${websiteContent.about.mission}</p>
+                    </div>
+                    <div style="background: var(--dark-card-hover); padding: 15px; border-radius: 8px; margin: 15px 0;">
+                        <h4>Our Vision</h4>
+                        <p>${websiteContent.about.vision}</p>
+                    </div>
+                    ${websiteContent.about.teamTitle ? `
+                    <div style="margin-top: 20px;">
+                        <h4>${websiteContent.about.teamTitle}</h4>
+                        <p>${websiteContent.about.teamDescription}</p>
+                    </div>
+                    ` : ''}
+                `;
+            }
+            
+            // Contact Page Preview
+            const contactPreview = document.getElementById("contactPreview");
+            if (contactPreview) {
+                contactPreview.innerHTML = `
+                    <h3>${websiteContent.contact.title}</h3>
+                    <p><strong>${websiteContent.contact.subtitle}</strong></p>
+                    <div style="margin: 15px 0;">
+                        <h4>Contact Information</h4>
+                        <p><strong>Address:</strong> ${websiteContent.contact.address}</p>
+                        <p><strong>Phone:</strong> ${websiteContent.contact.phone}</p>
+                        <p><strong>Email:</strong> ${websiteContent.contact.email}</p>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <h4>Location</h4>
+                        ${websiteContent.contact.mapEmbed}
+                    </div>
+                    ${websiteContent.contact.formTitle ? `
+                    <div style="margin-top: 20px;">
+                        <h4>${websiteContent.contact.formTitle}</h4>
+                        <p>${websiteContent.contact.formDescription}</p>
+                        <form style="margin-top: 15px;">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Your Name">
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control" placeholder="Your Email">
+                            </div>
+                            <div class="form-group">
+                                <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                    ` : ''}
+                `;
+            }
+        }
+
+        // ✅ Add New Product
+        document.getElementById("addProductForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("productName").value.trim();
+            const price = parseFloat(document.getElementById("productPrice").value);
+            const category = document.getElementById("productCategory").value;
+            const image = document.getElementById("productImage").value || "https://via.placeholder.com/150";
+            const description = document.getElementById("productDescription").value;
+            const stock = parseInt(document.getElementById("productStock").value);
+
+            if (!name || !price || !category || isNaN(stock)) {
+                showToast("Please fill all required fields.", "error");
+                return;
+            }
+
+            if (price <= 0) {
+                showToast("Price must be greater than 0.", "error");
+                return;
+            }
+
+            if (stock < 0) {
+                showToast("Stock cannot be negative.", "error");
+                return;
+            }
+
+            const newProduct = {
+                id: Date.now(),
+                name,
+                price,
+                category,
+                image,
+                description,
+                stock,
+                status: stock > 10 ? "In Stock" : "Low Stock"
+            };
+
+            products.push(newProduct);
+            saveProducts();
+
+            showToast("✅ Product added successfully!");
+            e.target.reset();
+        });
+
+        // ✅ Check Product (Redirect to Customer Page)
+        function checkProduct(category) {
+            window.open(`products.html?category=${category}`, '_blank');
+        }
+
+        // ✅ Delete Product
+        function deleteProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            
+            showConfirmationModal(
+                "Delete Product", 
+                `Are you sure you want to delete "${product.name}"? This action cannot be undone.`,
+                () => {
+                    // Add to deleted products
+                    product.deletedDate = new Date().toLocaleDateString();
+                    deletedProducts.push(product);
+                    
+                    // Remove from products
+                    products = products.filter(p => p.id !== id);
+                    saveProducts();
+                    
+                    renderProductsTable();
+                    renderDeletedProducts();
+                    showToast("✅ Product deleted successfully!");
+                }
+            );
+        }
+
+        // ✅ Add New Category
+        document.getElementById("addCategoryForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("categoryName").value.trim();
+            const icon = document.getElementById("categoryIcon").value.trim();
+
+            if (!name || !icon) {
+                showToast("Please fill all required fields.", "error");
+                return;
+            }
+
+            // Generate ID from name (convert to lowercase and replace spaces with hyphens)
+            const id = name.toLowerCase().replace(/\s+/g, '-');
+
+            // Check if category already exists
+            if (categories.find(c => c.id === id)) {
+                showToast("Category with this name already exists.", "error");
+                return;
+            }
+
+            const newCategory = {
+                id,
+                name,
+                icon
+            };
+
+            categories.push(newCategory);
+            saveProducts();
+            
+            // Update UI
+            renderCategoryDropdown();
+            renderProductTabs();
+            renderCategoryList();
+            
+            showToast("✅ Category added successfully!");
+            e.target.reset();
+        });
+
+        // ✅ Delete Category
+        function deleteCategory(id) {
+            const category = categories.find(c => c.id === id);
+            if (!category) return;
+            
+            // Check if category has products
+            const productCount = products.filter(p => p.category === id).length;
+            if (productCount > 0) {
+                showToast(`Cannot delete category with ${productCount} products.`, "error");
+                return;
+            }
+            
+            showConfirmationModal(
+                "Delete Category", 
+                `Are you sure you want to delete "${category.name}"?`,
+                () => {
+                    categories = categories.filter(c => c.id !== id);
+                    saveProducts();
+                    
+                    renderCategoryDropdown();
+                    renderProductTabs();
+                    renderCategoryList();
+                    
+                    showToast("✅ Category deleted successfully!");
+                }
+            );
+        }
+
+        // ✅ Update Delivery Status
+        function updateDeliveryStatus(id, newStatus) {
+            const delivery = deliveries.find(d => d.id === id);
+            if (!delivery) return;
+            
+            delivery.status = newStatus;
+            
+            if (newStatus === "delivered") {
+                delivery.time = "Delivered";
+                showToast(`Delivery ${id} marked as delivered!`, "success");
+            } else if (newStatus === "picked") {
+                delivery.time = "15-25 min";
+                showToast(`Delivery ${id} picked up successfully!`, "success");
+            } else if (newStatus === "out") {
+                delivery.time = "10-20 min";
+                showToast(`Delivery ${id} is now out for delivery!`, "success");
+            }
+            
+            saveDeliveries();
+            renderDeliveries();
+        }
+
+        // ✅ Assign Delivery Partner
+        function assignDeliveryPartner(deliveryId) {
+            const delivery = deliveries.find(d => d.id === deliveryId);
+            if (!delivery) return;
+            
+            const availablePartners = deliveryPartners.filter(p => p.status === "active");
+            
+            if (availablePartners.length === 0) {
+                showToast("No active delivery partners available.", "error");
+                return;
+            }
+            
+            // For simplicity, assign to the first available partner
+            // In a real application, you might want to show a selection dialog
+            delivery.assignedTo = availablePartners[0].id;
+            saveDeliveries();
+            renderDeliveries();
+            showToast(`Delivery assigned to ${availablePartners[0].name}`, "success");
+        }
+
+        // ✅ Delete Delivery
+        function deleteDelivery(id) {
+            const delivery = deliveries.find(d => d.id === id);
+            if (!delivery) return;
+            
+            showConfirmationModal(
+                "Delete Delivery", 
+                `Are you sure you want to delete delivery "${id}"? This action cannot be undone.`,
+                () => {
+                    deliveries = deliveries.filter(d => d.id !== id);
+                    saveDeliveries();
+                    renderDeliveries();
+                    showToast("✅ Delivery deleted successfully!");
+                }
+            );
+        }
+
+        // ✅ Add Delivery Partner
+        document.getElementById("add-delivery-partner").addEventListener("click", () => {
+            document.getElementById("addPartnerModal").classList.add("active");
+        });
+
+        // ✅ Handle Photo Upload for Delivery Partner
+        document.getElementById("partner-photo-upload").addEventListener("change", function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById("partner-photo-preview").innerHTML = `<img src="${e.target.result}" alt="Profile Photo">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ✅ Add Delivery Partner Form Submission
+        document.getElementById("addPartnerForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("partner-name").value.trim();
+            const email = document.getElementById("partner-email").value.trim();
+            const phone = document.getElementById("partner-phone").value.trim();
+            const vehicleType = document.getElementById("partner-vehicle").value;
+            const vehicleNumber = document.getElementById("partner-vehicle-number").value.trim();
+            const licenseNumber = document.getElementById("partner-license").value.trim();
+            const deliveryArea = document.getElementById("partner-area").value.trim();
+
+            if (!name || !email || !phone || !vehicleType || !vehicleNumber || !licenseNumber || !deliveryArea) {
+                showToast("Please fill all required fields.", "error");
+                return;
+            }
+
+            const photoPreview = document.getElementById("partner-photo-preview");
+            const photo = photoPreview.querySelector('img') ? photoPreview.querySelector('img').src : "";
+
+            const newPartnerId = "DP-" + (Math.floor(Math.random() * 9000) + 1000);
+            const newPartner = {
+                id: newPartnerId,
+                name,
+                email,
+                phone,
+                vehicleType,
+                vehicleNumber,
+                licenseNumber,
+                deliveryArea,
+                status: "active",
+                rating: 0,
+                totalDeliveries: 0,
+                photo
+            };
+            
+            deliveryPartners.push(newPartner);
+            saveDeliveries();
+            renderDeliveryPartners();
+            showToast("✅ New delivery partner added successfully!");
+            
+            // Close modal and reset form
+            document.getElementById("addPartnerModal").classList.remove("active");
+            e.target.reset();
+            document.getElementById("partner-photo-preview").innerHTML = '<i class="fas fa-user" id="partner-photo-preview-icon"></i>';
+        });
+
+        // ✅ Close Add Partner Modal
+        document.getElementById("closePartnerModal").addEventListener("click", () => {
+            document.getElementById("addPartnerModal").classList.remove("active");
+        });
+
+        document.getElementById("cancelPartnerBtn").addEventListener("click", () => {
+            document.getElementById("addPartnerModal").classList.remove("active");
+        });
+
+        // ✅ Edit Delivery Partner
+        function editDeliveryPartner(id) {
+            const partner = deliveryPartners.find(p => p.id === id);
+            if (!partner) return;
+            
+            // For simplicity, we'll just show a toast
+            // In a real application, you would show an edit form
+            showToast(`Edit functionality for ${partner.name} would open here`, "info");
+        }
+
+        // ✅ Delete Delivery Partner
+        function deleteDeliveryPartner(id) {
+            const partner = deliveryPartners.find(p => p.id === id);
+            if (!partner) return;
+            
+            showConfirmationModal(
+                "Delete Delivery Partner", 
+                `Are you sure you want to delete "${partner.name}"? This action cannot be undone.`,
+                () => {
+                    deliveryPartners = deliveryPartners.filter(p => p.id !== id);
+                    saveDeliveries();
+                    renderDeliveryPartners();
+                    showToast("✅ Delivery partner deleted successfully!");
+                }
+            );
+        }
+
+        // ✅ Toggle Delivery Partner Status
+        function toggleDeliveryPartnerStatus(id) {
+            const partner = deliveryPartners.find(p => p.id === id);
+            if (!partner) return;
+            
+            partner.status = partner.status === "active" ? "inactive" : "active";
+            saveDeliveries();
+            renderDeliveryPartners();
+            showToast(`✅ ${partner.name} ${partner.status === "active" ? "activated" : "deactivated"} successfully!`);
+        }
+
+        // ✅ Save Home Page Content
+        document.getElementById("homeContentForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            websiteContent.home.title = document.getElementById("homeTitle").value;
+            websiteContent.home.subtitle = document.getElementById("homeSubtitle").value;
+            websiteContent.home.bannerImage = document.getElementById("homeBannerImage").value;
+            websiteContent.home.featuredText = document.getElementById("homeFeaturedText").value;
+            websiteContent.home.promoText = document.getElementById("homePromoText").value;
+            websiteContent.home.button1Text = document.getElementById("homeButton1Text").value;
+            websiteContent.home.button1Link = document.getElementById("homeButton1Link").value;
+            websiteContent.home.button2Text = document.getElementById("homeButton2Text").value;
+            websiteContent.home.button2Link = document.getElementById("homeButton2Link").value;
+            
+            saveWebsiteContent();
+            updateWebsitePreviews();
+            showToast("✅ Home page content saved successfully!");
+        });
+
+        // ✅ Save About Page Content
+        document.getElementById("aboutContentForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            websiteContent.about.title = document.getElementById("aboutTitle").value;
+            websiteContent.about.subtitle = document.getElementById("aboutSubtitle").value;
+            websiteContent.about.image = document.getElementById("aboutImage").value;
+            websiteContent.about.content = document.getElementById("aboutContent").value;
+            websiteContent.about.mission = document.getElementById("aboutMission").value;
+            websiteContent.about.vision = document.getElementById("aboutVision").value;
+            websiteContent.about.teamTitle = document.getElementById("aboutTeamTitle").value;
+            websiteContent.about.teamDescription = document.getElementById("aboutTeamDescription").value;
+            
+            saveWebsiteContent();
+            updateWebsitePreviews();
+            showToast("✅ About page content saved successfully!");
+        });
+
+        // ✅ Save Contact Page Content
+        document.getElementById("contactContentForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            websiteContent.contact.title = document.getElementById("contactTitle").value;
+            websiteContent.contact.subtitle = document.getElementById("contactSubtitle").value;
+            websiteContent.contact.address = document.getElementById("contactAddress").value;
+            websiteContent.contact.phone = document.getElementById("contactPhone").value;
+            websiteContent.contact.email = document.getElementById("contactEmail").value;
+            websiteContent.contact.mapEmbed = document.getElementById("contactMapEmbed").value;
+            websiteContent.contact.formTitle = document.getElementById("contactFormTitle").value;
+            websiteContent.contact.formDescription = document.getElementById("contactFormDescription").value;
+            
+            saveWebsiteContent();
+            updateWebsitePreviews();
+            showToast("✅ Contact page content saved successfully!");
+        });
+
+        // ✅ Page Controls
+        const pageTitles = {
+            "dashboard": "Admin Dashboard",
+            "add-products": "Add Products",
+            "product-list": "Product List",
+            "delete-products": "Delete Products",
+            "add-category": "Add Category",
+            "delivery-management": "Delivery Management",
+            "delivery-partners": "Delivery Partners",
+            "website-content": "Website Content",
+            "payment-history": "Payment History",
+            "settings": "Settings",
+        };
+        
+        function showPage(pageId) {
+            document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+            document.getElementById(`${pageId}-section`).classList.add("active");
+            document.querySelectorAll(".sidebar-menu li").forEach(li => li.classList.remove("active"));
+            document.querySelector(`.sidebar-menu li[data-page='${pageId}']`).classList.add("active");
+            document.getElementById("page-title").textContent = pageTitles[pageId];
+            
+            if (pageId === "product-list") {
+                renderProductTabs();
+                renderProductsTable();
+            } else if (pageId === "delete-products") {
+                renderDeletedProducts();
+            } else if (pageId === "add-category") {
+                renderCategoryList();
+            } else if (pageId === "delivery-management") {
+                renderDeliveries();
+            } else if (pageId === "delivery-partners") {
+                renderDeliveryPartners();
+            } else if (pageId === "website-content") {
+                renderWebsiteContentForms();
+            } else if (pageId === "payment-history") {
+                renderPaymentHistory();
+            }
+        }
+        
+        document.querySelectorAll(".sidebar-menu li").forEach(li => {
+            const p = li.getAttribute("data-page");
+            if (p) li.addEventListener("click", () => showPage(p));
+        });
+        
+        ["add","list","delete","category","delivery","partners","website","payment","settings"].forEach(sec => {
+            const btn = document.getElementById(`back-from-${sec}`);
+            if (btn) btn.addEventListener("click", () => showPage("dashboard"));
+        });
+
+        // ✅ Check Product Button
+        document.getElementById("checkProductBtn").addEventListener("click", () => {
+            window.open("products.html", "_blank");
+        });
+
+        // ✅ Refresh Deliveries Button
+        document.getElementById("refresh-deliveries").addEventListener("click", () => {
+            renderDeliveries();
+            showToast("Deliveries refreshed!", "info");
+        });
+
+        // ✅ Delivery Management Tabs
+        document.querySelectorAll("#delivery-management-section .tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll("#delivery-management-section .tab").forEach(t => t.classList.remove("active"));
+                document.querySelectorAll("#delivery-management-section .tab-content").forEach(c => c.classList.remove("active"));
+                
+                tab.classList.add("active");
+                
+                const filter = tab.dataset.tab;
+                renderDeliveries(filter);
+            });
+        });
+
+        // ✅ Website Content Tabs
+        document.querySelectorAll("#website-content-section .tab").forEach(tab => {
+            tab.addEventListener("click", () => {
+                document.querySelectorAll("#website-content-section .tab").forEach(t => t.classList.remove("active"));
+                document.querySelectorAll("#website-content-section .tab-content").forEach(c => c.classList.remove("active"));
+                
+                tab.classList.add("active");
+                document.getElementById(`tab-${tab.dataset.tab}`).classList.add("active");
+            });
+        });
+
+        // ✅ Settings Button Functionality
+        document.getElementById("updateStoreBtn").addEventListener("click", () => {
+            showToast("Store information updated successfully!");
+        });
+        
+        document.getElementById("changePasswordBtn").addEventListener("click", () => {
+            const currentPassword = document.getElementById("currentPassword").value;
+            const newPassword = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showToast("Please fill all password fields.", "error");
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showToast("New passwords do not match.", "error");
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showToast("Password must be at least 6 characters.", "error");
+                return;
+            }
+            
+            showToast("Password changed successfully!");
+            document.getElementById("currentPassword").value = "";
+            document.getElementById("newPassword").value = "";
+            document.getElementById("confirmPassword").value = "";
+        });
+        
+        document.getElementById("savePreferencesBtn").addEventListener("click", () => {
+            showToast("Notification preferences saved successfully!");
+        });
+
+        // ✅ Logout
+        document.getElementById("logout-btn").addEventListener("click", (e) => {
+            e.preventDefault();
+            showConfirmationModal(
+                "Logout", 
+                "Are you sure you want to logout?",
+                () => {
+                    localStorage.removeItem("customer");
+                    window.location.href = "login.html";
+                }
+            );
+        });
+
+        // ✅ Initialize on Load
+        document.addEventListener("DOMContentLoaded", () => {
+            loadAdminUsername();
+            updateDashboardStats();
+            renderCategoryDropdown();
+            renderProductTabs();
+            renderProductsTable();
+            renderCategoryList();
+            renderDeletedProducts();
+            renderPaymentHistory();
+            renderDeliveries();
+            renderDeliveryPartners();
+            renderWebsiteContentForms();
+        });
+    </script>
+</body>
+</html>

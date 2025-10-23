@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Delivery Partner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-dark: #388E3C;
+            --primary-light: #C8E6C9;
+            --secondary: #FF9800;
+            --secondary-dark: #F57C00;
+            --accent: #2196F3;
+            --accent-dark: #1976D2;
+            --accent-light: #64B5F6;
+            --dark-bg: #0f172a;
+            --dark-card: #1e293b;
+            --dark-card-hover: #2d3748;
+            --dark-text: #e2e8f0;
+            --dark-text-light: #94a3b8;
+            --dark-border: #334155;
+            --dark-sidebar: #111827;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+            --sidebar-width: 280px;
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--dark-text);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar with Dark Glassmorphism */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--dark-sidebar) 0%, #0f172a 100%);
+            color: var(--dark-text);
+            padding: 20px 0;
+            transition: all 0.3s;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-right: 1px solid var(--dark-border);
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjgwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAyODAgMTAwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iLTUwIiByPSIxMDAiIGZpbGw9InJnYmEoNzYsMTc1LDgwLDAuMDUpIi8+CjxjaXJjbGUgY3g9Ii0zMCIgY3k9IjMwMCIgcj0iMTUwIiBmaWxsPSJyZ2JhKDI1NSwxOTMsMzAsMC4wMykiLz4KPGNpcmNsZSBjeD0iMjUwIiBjeT0iNzAwIiByPSIxMjAiIGZpbGw9InJnYmEoNTksMTMwLDI0NiwwLjA0KSIvPgo8L3N2Zz4=');
+            z-index: -1;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            padding: 0 25px 25px;
+            border-bottom: 1px solid var(--dark-border);
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header i {
+            background: rgba(33, 150, 243, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--accent);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-left: 15px;
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        .delivery-partner-info {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            margin-bottom: 15px;
+            background: rgba(33, 150, 243, 0.1);
+            border-radius: 12px;
+            margin: 0 15px 20px;
+            border: 1px solid rgba(33, 150, 243, 0.2);
+        }
+
+        .delivery-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+        }
+
+        .delivery-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .delivery-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .delivery-details p {
+            font-size: 0.85rem;
+            color: var(--dark-text-light);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 10px 0;
+        }
+
+        .sidebar-menu li {
+            padding: 12px 25px;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin: 5px 15px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-menu li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: rgba(33, 150, 243, 0.15);
+            transition: width 0.3s;
+        }
+
+        .sidebar-menu li:hover::before {
+            width: 100%;
+        }
+
+        .sidebar-menu li:hover {
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu li.active {
+            background: rgba(33, 150, 243, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-menu li.active::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 50%;
+            background: var(--accent);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .sidebar-menu a {
+            color: var(--dark-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .sidebar-menu i {
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            background: var(--dark-bg);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .header h1 {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            background: var(--dark-card);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--dark-border);
+        }
+
+        .user-info img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 3px solid var(--accent);
+            object-fit: cover;
+        }
+
+        /* Dashboard Cards with Blue Accent */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: var(--dark-card-hover);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon.primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+
+        .card-icon.secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+        }
+
+        .card-icon.danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        .card-icon.success {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        .card h3 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .card p {
+            color: var(--dark-text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .card .card-trend {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .card .card-trend.up {
+            color: var(--success);
+        }
+
+        .card .card-trend.down {
+            color: var(--danger);
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .section-header h2 {
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #059669, var(--success));
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d97706);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #d97706, var(--warning));
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #dc2626, var(--danger));
+        }
+
+        /* Delivery List */
+        .delivery-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .delivery-item {
+            background: var(--dark-card);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .delivery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border-color: var(--accent);
+        }
+
+        .delivery-info {
+            flex: 1;
+        }
+
+        .delivery-id {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .delivery-address {
+            color: var(--dark-text-light);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .delivery-time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .delivery-status {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .status-picked {
+            background-color: rgba(59, 130, 246, 0.15);
+            color: var(--info);
+        }
+
+        .status-out {
+            background-color: rgba(33, 150, 243, 0.15);
+            color: var(--accent);
+        }
+
+        .status-delivered {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .status-cancelled {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        /* Map Container */
+        .map-container {
+            height: 400px;
+            background-color: #1a1a2e;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+            border: 1px solid var(--dark-border);
+        }
+
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(33, 150, 243, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(76, 175, 80, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-text-light);
+            text-align: center;
+        }
+
+        .map-placeholder i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        /* Stats Container */
+        .stats-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .performance-stats {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--dark-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .performance-stats h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--dark-text-light);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--dark-text);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 9999;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, var(--success), #059669);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        .toast.info {
+            background: linear-gradient(135deg, var(--info), #2563eb);
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Table Styles */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 0 1px var(--dark-border);
+        }
+
+        .table th, .table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .table th {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.2), rgba(25, 118, 210, 0.2));
+            color: var(--accent);
+            font-weight: 600;
+            position: relative;
+        }
+
+        .table th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .table tr {
+            transition: all 0.2s;
+            background: var(--dark-card);
+        }
+
+        .table tr:hover {
+            background-color: rgba(33, 150, 243, 0.1);
+            transform: scale(1.005);
+        }
+
+        /* Earnings Section */
+        .earnings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .earning-card {
+            background: var(--dark-card);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s;
+        }
+
+        .earning-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .earning-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: white;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+
+        .earning-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--accent);
+        }
+
+        .earning-label {
+            color: var(--dark-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Form Controls */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--dark-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: var(--dark-card);
+            color: var(--dark-text);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+            background: var(--dark-card-hover);
+        }
+
+        .form-control::placeholder {
+            color: var(--dark-text-light);
+        }
+
+        /* Photo Upload */
+        .photo-upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+            background: var(--dark-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .photo-preview:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-preview i {
+            font-size: 2.5rem;
+            color: var(--dark-text-light);
+        }
+
+        .photo-upload-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: var(--dark-card);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--dark-border);
+        }
+
+        .photo-upload-label:hover {
+            background: var(--dark-card-hover);
+            border-color: var(--accent);
+        }
+
+        .photo-upload-input {
+            display: none;
+        }
+
+        /* Order Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9998;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+            border: 1px solid var(--dark-border);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .modal-header h2 {
+            color: var(--dark-text);
+            font-weight: 600;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-text-light);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--dark-text);
+        }
+
+        .order-details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .order-detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .order-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+
+        .detail-value {
+            color: var(--dark-text-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+                overflow: visible;
+            }
+            
+            .sidebar-header h2, .sidebar-menu span, .delivery-details {
+                display: none;
+            }
+            
+            .sidebar-menu li {
+                margin: 5px 10px;
+                padding: 15px;
+                display: flex;
+                justify-content: center;
+            }
+            
+            .sidebar-menu i {
+                margin-right: 0;
+            }
+            
+            .sidebar-header {
+                justify-content: center;
+                padding: 0 10px 20px;
+            }
+            
+            .delivery-partner-info {
+                justify-content: center;
+                padding: 15px 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .earnings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .delivery-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .delivery-status {
+                flex-direction: row;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Order Details Modal -->
+    <div id="order-details-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-order-id">Order Details</h2>
+                <button class="close-modal" id="close-order-modal">&times;</button>
+            </div>
+            <div class="order-details-list" id="order-details-list">
+                <!-- Order details will be dynamically added here -->
+            </div>
+            <div class="modal-actions" style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button class="btn btn-primary" id="open-map-btn">
+                    <i class="fas fa-map-marked-alt"></i> Open Map
+                </button>
+                <button class="btn btn-success" id="call-customer-btn">
+                    <i class="fas fa-phone"></i> Call Customer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delivery Partner Dashboard -->
+    <div id="delivery-dashboard" class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-motorcycle fa-2x"></i>
+                <h2>Delivery Partner</h2>
+            </div>
+            
+            <div class="delivery-partner-info">
+                <div class="delivery-avatar" id="sidebar-avatar">
+                    <i class="fas fa-user" id="sidebar-avatar-icon"></i>
+                </div>
+                <div class="delivery-details">
+                    <h3 id="delivery-name">Rajesh Kumar</h3>
+                    <p id="delivery-id">ID: DP-7842</p>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active" data-page="dashboard"><a href="#"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                <li data-page="deliveries"><a href="#"><i class="fas fa-shipping-fast"></i> <span>My Deliveries</span></a></li>
+                <li data-page="earnings"><a href="#"><i class="fas fa-money-bill-wave"></i> <span>Earnings</span></a></li>
+                <li data-page="performance"><a href="#"><i class="fas fa-chart-line"></i> <span>Performance</span></a></li>
+                <li data-page="profile"><a href="#"><i class="fas fa-user-circle"></i> <span>Profile</span></a></li>
+                <li id="logout-btn"><a href="#"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1 id="page-title">Delivery Dashboard</h1>
+                <div class="user-info">
+                    <img src="" alt="Delivery Partner" id="header-avatar">
+                    <span id="delivery-username">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="page-section active">
+                <!-- Stats Container -->
+                <div class="stats-container">
+                    <div class="chart-container">
+                        <div class="section-header">
+                            <h2>Today's Deliveries</h2>
+                        </div>
+                        <!-- Placeholder for chart -->
+                        <div style="height: 300px; background: linear-gradient(135deg, #1e293b, #334155); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--dark-text-light);">
+                            <i class="fas fa-map-marked-alt fa-3x" style="opacity: 0.3;"></i>
+                            <span style="margin-left: 15px; font-size: 1.2rem;">Delivery Route Map</span>
+                        </div>
+                    </div>
+                    
+                    <div class="performance-stats">
+                        <h3>Performance Stats</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">On-time Delivery Rate</span>
+                            <span class="stat-value">96%</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Customer Rating</span>
+                            <span class="stat-value">4.8/5</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Deliveries</span>
+                            <span class="stat-value">1,247</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">This Month</span>
+                            <span class="stat-value">84</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon primary">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h3 id="pending-deliveries">8</h3>
+                        <p>Pending Deliveries</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2 new today</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon secondary">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3 id="completed-deliveries">12</h3>
+                        <p>Completed Today</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>15% from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon success">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <h3>₹2,845</h3>
+                        <p>Today's Earnings</p>
+                        <div class="card-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>₹320 from yesterday</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon danger">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>18 min</h3>
+                        <p>Avg. Delivery Time</p>
+                        <div class="card-trend down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>2 min faster</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Deliveries -->
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Current Deliveries</h2>
+                        <button class="btn btn-primary" id="refresh-deliveries">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="delivery-list" id="current-deliveries">
+                        <!-- Delivery items will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Deliveries Section -->
+            <div id="deliveries-section" class="page-section">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>All Deliveries</h2>
+                        <div>
+                            <button class="btn btn-primary" id="filter-pending">
+                                <i class="fas fa-clock"></i> Pending
+                            </button>
+                            <button class="btn btn-success" id="filter-completed">
+                                <i class="fas fa-check"></i> Completed
+                            </button>
+                            <button class="btn btn-warning" id="filter-all">
+                                <i class="fas fa-list"></i> All
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <div class="map-overlay"></div>
+                        <div class="map-placeholder">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Delivery Route Overview</h3>
+                            <p>Interactive map showing all delivery locations</p>
+                        </div>
+                    </div>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-deliveries-table">
+                            <!-- All deliveries will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Earnings Section -->
+            <div id="earnings-section" class="page-section">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Earnings & Payments</h2>
+                        <button class="btn btn-primary" id="request-payout">
+                            <i class="fas fa-download"></i> Request Payout
+                        </button>
+                    </div>
+                    
+                    <div class="earnings-grid">
+                        <div class="earning-card">
+                            <div class="earning-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="earning-value">₹12,845</div>
+                            <div class="earning-label">This Month</div>
+                        </div>
+                        <div class="earning-card">
+                            <div class="earning-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="earning-value">₹3,210</div>
+                            <div class="earning-label">This Week</div>
+                        </div>
+                        <div class="earning-card">
+                            <div class="earning-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="earning-value">₹2,845</div>
+                            <div class="earning-label">Today</div>
+                        </div>
+                        <div class="earning-card">
+                            <div class="earning-icon">
+                                <i class="fas fa-piggy-bank"></i>
+                            </div>
+                            <div class="earning-value">₹58,320</div>
+                            <div class="earning-label">Total Earnings</div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-header">
+                        <h2>Payment History</h2>
+                    </div>
+                    
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payment-history-table">
+                            <!-- Payment history will be dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Performance Section -->
+            <div id="performance-section" class="page-section">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Performance Metrics</h2>
+                        <button class="btn btn-primary" id="download-report">
+                            <i class="fas fa-file-download"></i> Download Report
+                        </button>
+                    </div>
+                    
+                    <div class="stats-container">
+                        <div class="chart-container">
+                            <div class="section-header">
+                                <h2>Weekly Performance</h2>
+                            </div>
+                            <!-- Placeholder for performance chart -->
+                            <div style="height: 300px; background: linear-gradient(135deg, #1e293b, #334155); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--dark-text-light);">
+                                <i class="fas fa-chart-bar fa-3x" style="opacity: 0.3;"></i>
+                                <span style="margin-left: 15px; font-size: 1.2rem;">Performance Chart</span>
+                            </div>
+                        </div>
+                        
+                        <div class="performance-stats">
+                            <h3>Key Metrics</h3>
+                            <div class="stat-item">
+                                <span class="stat-label">On-time Delivery</span>
+                                <span class="stat-value">96%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Customer Rating</span>
+                                <span class="stat-value">4.8/5</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Acceptance Rate</span>
+                                <span class="stat-value">98%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Completion Rate</span>
+                                <span class="stat-value">99%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg. Delivery Time</span>
+                                <span class="stat-value">18 min</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-header">
+                        <h2>Recent Feedback</h2>
+                    </div>
+                    
+                    <div class="delivery-list">
+                        <div class="delivery-item">
+                            <div class="delivery-info">
+                                <div class="delivery-id">Customer: Priya Sharma</div>
+                                <div class="delivery-address">"Very prompt delivery. The delivery person was very polite and professional."</div>
+                                <div class="delivery-time">
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <span>5.0</span>
+                                </div>
+                            </div>
+                            <div class="delivery-status">
+                                <span class="status-badge status-delivered">May 15, 2023</span>
+                            </div>
+                        </div>
+                        
+                        <div class="delivery-item">
+                            <div class="delivery-info">
+                                <div class="delivery-id">Customer: Rahul Verma</div>
+                                <div class="delivery-address">"Items were delivered in perfect condition. Great service!"</div>
+                                <div class="delivery-time">
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <i class="fas fa-star" style="color: gold;"></i>
+                                    <span>5.0</span>
+                                </div>
+                            </div>
+                            <div class="delivery-status">
+                                <span class="status-badge status-delivered">May 14, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profile-section" class="page-section">
+                <div class="content-section">
+                    <div class="section-header">
+                        <h2>Profile Settings</h2>
+                        <button class="btn btn-primary" id="save-profile">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                    
+                    <div class="profile-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div>
+                            <h3 style="margin-bottom: 20px; color: var(--accent);">Personal Information</h3>
+                            
+                            <div class="photo-upload-container">
+                                <div class="photo-preview" id="photo-preview">
+                                    <i class="fas fa-user" id="photo-preview-icon"></i>
+                                </div>
+                                <label class="photo-upload-label">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Upload Photo</span>
+                                    <input type="file" id="photo-upload" class="photo-upload-input" accept="image/*">
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-name">Full Name</label>
+                                <input type="text" id="profile-name" class="form-control" value="Rajesh Kumar">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-email">Email Address</label>
+                                <input type="email" id="profile-email" class="form-control" value="rajesh.kumar@freshmart.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profile-phone">Phone Number</label>
+                                <input type="tel" id="profile-phone" class="form-control" value="+91 98765 43210">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="margin-bottom: 20px; color: var(--accent);">Vehicle Information</h3>
+                            
+                            <div class="form-group">
+                                <label for="vehicle-type">Vehicle Type</label>
+                                <select id="vehicle-type" class="form-control">
+                                    <option value="bike">Motorcycle</option>
+                                    <option value="scooter">Scooter</option>
+                                    <option value="bicycle">Bicycle</option>
+                                    <option value="car">Car</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="vehicle-number">Vehicle Number</label>
+                                <input type="text" id="vehicle-number" class="form-control" value="TS09 AB 1234">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="license-number">License Number</label>
+                                <input type="text" id="license-number" class="form-control" value="DL0420134567890">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="delivery-area">Delivery Area</label>
+                                <input type="text" id="delivery-area" class="form-control" value="Tirupati">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toast Notification System
+        function showToast(message, type = "success") {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3000);
+        }
+
+        // Delivery Data
+        let deliveries = JSON.parse(localStorage.getItem("freshmart-deliveries")) || [
+            { 
+                id: "ORD-7842", 
+                customer: "Priya Sharma", 
+                phone: "+91 98765 43210",
+                address: "25-8-34, Gandhi Road, Near RTC Bus Stand, Tirupati", 
+                amount: "₹1,245", 
+                status: "pending", 
+                time: "30-40 min",
+                items: [
+                    { name: "Organic Apples", quantity: 2, price: "₹240" },
+                    { name: "Whole Wheat Bread", quantity: 1, price: "₹45" },
+                    { name: "Organic Milk", quantity: 1, price: "₹60" },
+                    { name: "Free Range Eggs", quantity: 1, price: "₹90" }
+                ],
+                mapLink: "https://maps.google.com/?q=25-8-34+Gandhi+Road+Tirupati"
+            },
+            { 
+                id: "ORD-7841", 
+                customer: "Rahul Verma", 
+                phone: "+91 87654 32109",
+                address: "14-2-18, MG Road, Opposite Bank of India, Tirupati", 
+                amount: "₹845", 
+                status: "picked", 
+                time: "15-25 min",
+                items: [
+                    { name: "Basmati Rice", quantity: 1, price: "₹120" },
+                    { name: "Toor Dal", quantity: 1, price: "₹85" },
+                    { name: "Cooking Oil", quantity: 1, price: "₹180" }
+                ],
+                mapLink: "https://maps.google.com/?q=14-2-18+MG+Road+Tirupati"
+            },
+            { 
+                id: "ORD-7840", 
+                customer: "Anjali Singh", 
+                phone: "+91 76543 21098",
+                address: "7-1-42, Renigunta Road, Near Apollo Hospital, Tirupati", 
+                amount: "₹1,520", 
+                status: "pending", 
+                time: "40-50 min",
+                items: [
+                    { name: "Fresh Vegetables Pack", quantity: 1, price: "₹350" },
+                    { name: "Chicken Breast", quantity: 1, price: "₹280" },
+                    { name: "Spices Set", quantity: 1, price: "₹450" }
+                ],
+                mapLink: "https://maps.google.com/?q=7-1-42+Renigunta+Road+Tirupati"
+            },
+            { 
+                id: "ORD-7839", 
+                customer: "Vikram Reddy", 
+                phone: "+91 65432 10987",
+                address: "32-5-11, TP Area, Beside Sri Padmavati School, Tirupati", 
+                amount: "₹965", 
+                status: "delivered", 
+                time: "Delivered",
+                items: [
+                    { name: "Paneer", quantity: 1, price: "₹120" },
+                    { name: "Butter", quantity: 1, price: "₹55" },
+                    { name: "Cheese", quantity: 1, price: "₹90" }
+                ],
+                mapLink: "https://maps.google.com/?q=32-5-11+TP+Area+Tirupati"
+            },
+            { 
+                id: "ORD-7838", 
+                customer: "Sneha Patel", 
+                phone: "+91 54321 09876",
+                address: "19-3-27, KT Road, Opposite Vijaya Diagnostics, Tirupati", 
+                amount: "₹1,780", 
+                status: "delivered", 
+                time: "Delivered",
+                items: [
+                    { name: "Organic Fruits Basket", quantity: 1, price: "₹650" },
+                    { name: "Fresh Juice Pack", quantity: 1, price: "₹280" },
+                    { name: "Healthy Snacks", quantity: 1, price: "₹350" }
+                ],
+                mapLink: "https://maps.google.com/?q=19-3-27+KT+Road+Tirupati"
+            }
+        ];
+
+        // Payment History Data
+        let paymentHistory = JSON.parse(localStorage.getItem("freshmart-payment-history")) || [
+            { date: "May 15, 2023", description: "Weekly Payout", amount: "₹8,450", status: "Completed" },
+            { date: "May 8, 2023", description: "Weekly Payout", amount: "₹7,920", status: "Completed" },
+            { date: "May 1, 2023", description: "Weekly Payout", amount: "₹9,120", status: "Completed" },
+            { date: "Apr 24, 2023", description: "Weekly Payout", amount: "₹8,760", status: "Completed" },
+            { date: "Apr 17, 2023", description: "Weekly Payout", amount: "₹7,540", status: "Completed" }
+        ];
+
+        // Delivery Partner Profile Data
+        let deliveryProfile = JSON.parse(localStorage.getItem("freshmart-delivery-profile")) || {
+            name: "Rajesh Kumar",
+            email: "rajesh.kumar@freshmart.com",
+            phone: "+91 98765 43210",
+            vehicleType: "bike",
+            vehicleNumber: "TS09 AB 1234",
+            licenseNumber: "DL0420134567890",
+            deliveryArea: "Tirupati",
+            photo: ""
+        };
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem("freshmart-deliveries", JSON.stringify(deliveries));
+            localStorage.setItem("freshmart-payment-history", JSON.stringify(paymentHistory));
+            localStorage.setItem("freshmart-delivery-profile", JSON.stringify(deliveryProfile));
+            updateDashboardStats();
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const pendingDeliveries = deliveries.filter(d => d.status === "pending").length;
+            const completedDeliveries = deliveries.filter(d => d.status === "delivered").length;
+            
+            document.getElementById("pending-deliveries").textContent = pendingDeliveries;
+            document.getElementById("completed-deliveries").textContent = completedDeliveries;
+        }
+
+        // Render current deliveries
+        function renderCurrentDeliveries() {
+            const container = document.getElementById("current-deliveries");
+            if (!container) return;
+            
+            container.innerHTML = "";
+            
+            const currentDeliveries = deliveries.filter(d => d.status !== "delivered");
+            
+            if (currentDeliveries.length === 0) {
+                container.innerHTML = `<div style="text-align: center; padding: 30px; color: var(--dark-text-light);"><i class="fas fa-box-open fa-2x" style="margin-bottom: 15px;"></i><p>No current deliveries</p></div>`;
+                return;
+            }
+            
+            currentDeliveries.forEach(delivery => {
+                const deliveryItem = document.createElement("div");
+                deliveryItem.className = "delivery-item";
+                
+                let statusClass = "status-pending";
+                let statusText = "Pending";
+                
+                if (delivery.status === "picked") {
+                    statusClass = "status-picked";
+                    statusText = "Picked Up";
+                } else if (delivery.status === "out") {
+                    statusClass = "status-out";
+                    statusText = "Out for Delivery";
+                } else if (delivery.status === "delivered") {
+                    statusClass = "status-delivered";
+                    statusText = "Delivered";
+                }
+                
+                deliveryItem.innerHTML = `
+                    <div class="delivery-info">
+                        <div class="delivery-id">${delivery.id} - ${delivery.customer}</div>
+                        <div class="delivery-address">${delivery.address}</div>
+                        <div class="delivery-time">
+                            <i class="fas fa-clock"></i>
+                            <span>${delivery.time}</span>
+                        </div>
+                    </div>
+                    <div class="delivery-status">
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                        <div>
+                            ${delivery.status === "pending" ? 
+                                `<button class="btn btn-success" onclick="updateDeliveryStatus('${delivery.id}', 'picked')">
+                                    <i class="fas fa-box"></i> Pick Up
+                                </button>` : 
+                                delivery.status === "picked" ?
+                                `<button class="btn btn-primary" onclick="updateDeliveryStatus('${delivery.id}', 'out')">
+                                    <i class="fas fa-shipping-fast"></i> Out for Delivery
+                                </button>` :
+                                delivery.status === "out" ?
+                                `<button class="btn btn-success" onclick="updateDeliveryStatus('${delivery.id}', 'delivered')">
+                                    <i class="fas fa-check"></i> Deliver
+                                </button>` :
+                                ``
+                            }
+                            <button class="btn btn-warning" onclick="viewOrderDetails('${delivery.id}')">
+                                <i class="fas fa-eye"></i> Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(deliveryItem);
+            });
+        }
+
+        // Render all deliveries table
+        function renderAllDeliveriesTable(filter = "all") {
+            const tableBody = document.getElementById("all-deliveries-table");
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = "";
+            
+            let filteredDeliveries = deliveries;
+            if (filter === "pending") {
+                filteredDeliveries = deliveries.filter(d => d.status === "pending" || d.status === "picked" || d.status === "out");
+            } else if (filter === "completed") {
+                filteredDeliveries = deliveries.filter(d => d.status === "delivered");
+            }
+            
+            if (filteredDeliveries.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: var(--dark-text-light);">No deliveries found</td></tr>`;
+                return;
+            }
+            
+            filteredDeliveries.forEach(delivery => {
+                let statusClass = "status-pending";
+                let statusText = "Pending";
+                
+                if (delivery.status === "picked") {
+                    statusClass = "status-picked";
+                    statusText = "Picked Up";
+                } else if (delivery.status === "out") {
+                    statusClass = "status-out";
+                    statusText = "Out for Delivery";
+                } else if (delivery.status === "delivered") {
+                    statusClass = "status-delivered";
+                    statusText = "Delivered";
+                }
+                
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${delivery.id}</td>
+                    <td>${delivery.customer}</td>
+                    <td>${delivery.phone}</td>
+                    <td>${delivery.address}</td>
+                    <td>${delivery.amount}</td>
+                    <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+                    <td>
+                        <button class="btn btn-primary" onclick="viewOrderDetails('${delivery.id}')">
+                            <i class="fas fa-eye"></i> Details
+                        </button>
+                        ${delivery.status !== "delivered" ? 
+                            `<button class="btn btn-success" onclick="updateDeliveryStatus('${delivery.id}', '${delivery.status === "pending" ? "picked" : delivery.status === "picked" ? "out" : "delivered"}')">
+                                <i class="fas fa-${delivery.status === "pending" ? "box" : delivery.status === "picked" ? "shipping-fast" : "check"}"></i> ${delivery.status === "pending" ? "Pick Up" : delivery.status === "picked" ? "Out for Delivery" : "Deliver"}
+                            </button>` : 
+                            ""
+                        }
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Render payment history table
+        function renderPaymentHistoryTable() {
+            const tableBody = document.getElementById("payment-history-table");
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = "";
+            
+            paymentHistory.forEach(payment => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${payment.date}</td>
+                    <td>${payment.description}</td>
+                    <td>${payment.amount}</td>
+                    <td><span class="status-badge status-delivered">${payment.status}</span></td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // Update delivery status
+        function updateDeliveryStatus(id, newStatus) {
+            const delivery = deliveries.find(d => d.id === id);
+            if (!delivery) return;
+            
+            delivery.status = newStatus;
+            
+            if (newStatus === "delivered") {
+                delivery.time = "Delivered";
+                showToast(`Delivery ${id} marked as delivered!`, "success");
+            } else if (newStatus === "picked") {
+                delivery.time = "15-25 min";
+                showToast(`Delivery ${id} picked up successfully!`, "success");
+            } else if (newStatus === "out") {
+                delivery.time = "10-20 min";
+                showToast(`Delivery ${id} is now out for delivery!`, "success");
+            }
+            
+            saveData();
+            renderCurrentDeliveries();
+            renderAllDeliveriesTable();
+        }
+
+        // View order details
+        function viewOrderDetails(id) {
+            const delivery = deliveries.find(d => d.id === id);
+            if (!delivery) return;
+            
+            // Update modal title
+            document.getElementById("modal-order-id").textContent = `Order Details - ${delivery.id}`;
+            
+            // Clear previous details
+            const detailsList = document.getElementById("order-details-list");
+            detailsList.innerHTML = "";
+            
+            // Add order details
+            const details = [
+                { label: "Customer Name", value: delivery.customer },
+                { label: "Phone Number", value: delivery.phone },
+                { label: "Delivery Address", value: delivery.address },
+                { label: "Order Amount", value: delivery.amount },
+                { label: "Delivery Status", value: delivery.status.charAt(0).toUpperCase() + delivery.status.slice(1) },
+                { label: "Estimated Time", value: delivery.time }
+            ];
+            
+            details.forEach(detail => {
+                const detailItem = document.createElement("div");
+                detailItem.className = "order-detail-item";
+                detailItem.innerHTML = `
+                    <span class="detail-label">${detail.label}</span>
+                    <span class="detail-value">${detail.value}</span>
+                `;
+                detailsList.appendChild(detailItem);
+            });
+            
+            // Add order items
+            const itemsHeader = document.createElement("div");
+            itemsHeader.className = "order-detail-item";
+            itemsHeader.innerHTML = `
+                <span class="detail-label" style="font-weight: bold;">Order Items</span>
+                <span class="detail-value" style="font-weight: bold;">Quantity & Price</span>
+            `;
+            detailsList.appendChild(itemsHeader);
+            
+            delivery.items.forEach(item => {
+                const itemElement = document.createElement("div");
+                itemElement.className = "order-detail-item";
+                itemElement.innerHTML = `
+                    <span class="detail-label">${item.name}</span>
+                    <span class="detail-value">${item.quantity} x ${item.price}</span>
+                `;
+                detailsList.appendChild(itemElement);
+            });
+            
+            // Set up map button
+            document.getElementById("open-map-btn").onclick = () => {
+                window.open(delivery.mapLink, '_blank');
+            };
+            
+            // Set up call button
+            document.getElementById("call-customer-btn").onclick = () => {
+                window.location.href = `tel:${delivery.phone}`;
+            };
+            
+            // Show modal
+            document.getElementById("order-details-modal").classList.add("active");
+        }
+
+        // Load delivery partner information
+        function loadDeliveryPartnerInfo() {
+            const storedUser = localStorage.getItem("deliveryLoggedIn");
+            if (storedUser) {
+                document.getElementById("delivery-username").textContent = localStorage.getItem("deliveryUsername") || "Delivery Partner";
+                document.getElementById("delivery-name").textContent = deliveryProfile.name;
+                
+                // Update profile form with saved data
+                document.getElementById("profile-name").value = deliveryProfile.name;
+                document.getElementById("profile-email").value = deliveryProfile.email;
+                document.getElementById("profile-phone").value = deliveryProfile.phone;
+                document.getElementById("vehicle-type").value = deliveryProfile.vehicleType;
+                document.getElementById("vehicle-number").value = deliveryProfile.vehicleNumber;
+                document.getElementById("license-number").value = deliveryProfile.licenseNumber;
+                document.getElementById("delivery-area").value = deliveryProfile.deliveryArea;
+                
+                // Update profile photo
+                if (deliveryProfile.photo) {
+                    document.getElementById("sidebar-avatar").innerHTML = `<img src="${deliveryProfile.photo}" alt="Profile Photo">`;
+                    document.getElementById("header-avatar").src = deliveryProfile.photo;
+                    document.getElementById("photo-preview").innerHTML = `<img src="${deliveryProfile.photo}" alt="Profile Photo">`;
+                }
+            } else {
+                // If no user, redirect to login page
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Save profile changes
+        function saveProfileChanges() {
+            // Update profile data
+            deliveryProfile.name = document.getElementById("profile-name").value;
+            deliveryProfile.email = document.getElementById("profile-email").value;
+            deliveryProfile.phone = document.getElementById("profile-phone").value;
+            deliveryProfile.vehicleType = document.getElementById("vehicle-type").value;
+            deliveryProfile.vehicleNumber = document.getElementById("vehicle-number").value;
+            deliveryProfile.licenseNumber = document.getElementById("license-number").value;
+            deliveryProfile.deliveryArea = document.getElementById("delivery-area").value;
+            
+            // Save to localStorage
+            localStorage.setItem("freshmart-delivery-profile", JSON.stringify(deliveryProfile));
+            
+            // Update UI
+            document.getElementById("delivery-name").textContent = deliveryProfile.name;
+            document.getElementById("delivery-username").textContent = deliveryProfile.name;
+            
+            showToast("Profile updated successfully!", "success");
+        }
+
+        // Handle photo upload
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photoData = e.target.result;
+                    deliveryProfile.photo = photoData;
+                    
+                    // Update UI with new photo
+                    document.getElementById("sidebar-avatar").innerHTML = `<img src="${photoData}" alt="Profile Photo">`;
+                    document.getElementById("header-avatar").src = photoData;
+                    document.getElementById("photo-preview").innerHTML = `<img src="${photoData}" alt="Profile Photo">`;
+                    
+                    // Save to localStorage
+                    localStorage.setItem("freshmart-delivery-profile", JSON.stringify(deliveryProfile));
+                    
+                    showToast("Profile photo updated successfully!", "success");
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Page Navigation
+        const pageTitles = {
+            "dashboard": "Delivery Dashboard",
+            "deliveries": "My Deliveries",
+            "earnings": "Earnings & Payments",
+            "performance": "Performance Metrics",
+            "profile": "Profile Settings"
+        };
+        
+        function showPage(pageId) {
+            document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+            document.getElementById(`${pageId}-section`).classList.add("active");
+            document.querySelectorAll(".sidebar-menu li").forEach(li => li.classList.remove("active"));
+            document.querySelector(`.sidebar-menu li[data-page='${pageId}']`).classList.add("active");
+            document.getElementById("page-title").textContent = pageTitles[pageId];
+            
+            if (pageId === "dashboard") {
+                renderCurrentDeliveries();
+            } else if (pageId === "deliveries") {
+                renderAllDeliveriesTable();
+            } else if (pageId === "earnings") {
+                renderPaymentHistoryTable();
+            }
+        }
+        
+        // Event Listeners
+        document.addEventListener("DOMContentLoaded", () => {
+            loadDeliveryPartnerInfo();
+            updateDashboardStats();
+            renderCurrentDeliveries();
+            renderAllDeliveriesTable();
+            renderPaymentHistoryTable();
+            
+            // Page navigation
+            document.querySelectorAll(".sidebar-menu li").forEach(li => {
+                const p = li.getAttribute("data-page");
+                if (p) li.addEventListener("click", () => showPage(p));
+            });
+            
+            // Filter buttons
+            document.getElementById("filter-pending").addEventListener("click", () => {
+                renderAllDeliveriesTable("pending");
+            });
+            
+            document.getElementById("filter-completed").addEventListener("click", () => {
+                renderAllDeliveriesTable("completed");
+            });
+            
+            document.getElementById("filter-all").addEventListener("click", () => {
+                renderAllDeliveriesTable("all");
+            });
+            
+            // Refresh deliveries
+            document.getElementById("refresh-deliveries").addEventListener("click", () => {
+                showToast("Deliveries refreshed!", "info");
+                renderCurrentDeliveries();
+            });
+            
+            // Request payout
+            document.getElementById("request-payout").addEventListener("click", () => {
+                showToast("Payout request submitted successfully!", "success");
+            });
+            
+            // Download report
+            document.getElementById("download-report").addEventListener("click", () => {
+                showToast("Performance report download started!", "info");
+            });
+            
+            // Save profile
+            document.getElementById("save-profile").addEventListener("click", () => {
+                saveProfileChanges();
+            });
+            
+            // Photo upload
+            document.getElementById("photo-upload").addEventListener("change", handlePhotoUpload);
+            
+            // Close order modal
+            document.getElementById("close-order-modal").addEventListener("click", () => {
+                document.getElementById("order-details-modal").classList.remove("active");
+            });
+            
+            // Logout
+            document.getElementById("logout-btn").addEventListener("click", (e) => {
+                e.preventDefault();
+                if (confirm("Are you sure you want to logout?")) {
+                    localStorage.removeItem("deliveryLoggedIn");
+                    localStorage.removeItem("deliveryUsername");
+                    window.location.href = "login.html";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

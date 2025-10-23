@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light/Dark Mode Toggle</title>
+    <style>
+        /* Light Mode Variables (Green Theme) */
+        :root {
+            --light-bg-primary: #f0f7f0;
+            --light-bg-secondary: #ffffff;
+            --light-text-primary: #1a3c1a;
+            --light-text-secondary: #2d5a2d;
+            --light-accent: #4caf50;
+            --light-accent-hover: #3d8b40;
+            --light-shadow: rgba(76, 175, 80, 0.2);
+            
+            /* Dark Mode Variables (Diwali Theme) */
+            --dark-bg-primary: #0a0a2a;
+            --dark-bg-secondary: #1a1a3a;
+            --dark-text-primary: #ffffff;
+            --dark-text-secondary: #ffcc00;
+            --dark-accent: #ff9800;
+            --dark-accent-hover: #e68900;
+            --dark-shadow: rgba(255, 152, 0, 0.3);
+            
+            /* Common Variables */
+            --transition-speed: 0.4s;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg-primary);
+            color: var(--light-text-primary);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        
+        body.dark-mode {
+            background-color: var(--dark-bg-primary);
+            color: var(--dark-text-primary);
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--light-bg-secondary);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px var(--light-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        
+        body.dark-mode header {
+            background-color: var(--dark-bg-secondary);
+            box-shadow: 0 4px 12px var(--dark-shadow);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light-accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        body.dark-mode .logo {
+            color: var(--dark-accent);
+        }
+        
+        /* Mode Toggle Button */
+        .mode-toggle {
+            background: var(--light-accent);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color var(--transition-speed), transform 0.2s;
+            box-shadow: 0 4px 10px var(--light-shadow);
+        }
+        
+        .mode-toggle:hover {
+            background: var(--light-accent-hover);
+            transform: translateY(-2px);
+        }
+        
+        body.dark-mode .mode-toggle {
+            background: var(--dark-accent);
+            box-shadow: 0 4px 10px var(--dark-shadow);
+        }
+        
+        body.dark-mode .mode-toggle:hover {
+            background: var(--dark-accent-hover);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            background-color: var(--light-bg-secondary);
+            box-shadow: 0 8px 20px var(--light-shadow);
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        
+        body.dark-mode .hero {
+            background-color: var(--dark-bg-secondary);
+            box-shadow: 0 8px 20px var(--dark-shadow);
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--light-text-primary);
+        }
+        
+        body.dark-mode .hero h1 {
+            color: var(--dark-text-primary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--light-text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        body.dark-mode .hero p {
+            color: var(--dark-text-secondary);
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .product-card {
+            background-color: var(--light-bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px var(--light-shadow);
+            transition: transform 0.3s, background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        body.dark-mode .product-card {
+            background-color: var(--dark-bg-secondary);
+            box-shadow: 0 6px 15px var(--dark-shadow);
+        }
+        
+        .product-image {
+            height: 180px;
+            background-color: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--transition-speed);
+        }
+        
+        body.dark-mode .product-image {
+            background-color: #2a2a4a;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--light-text-primary);
+        }
+        
+        body.dark-mode .product-name {
+            color: var(--dark-text-primary);
+        }
+        
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--light-accent);
+        }
+        
+        body.dark-mode .product-price {
+            color: var(--dark-accent);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--light-bg-secondary);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            transition: background-color var(--transition-speed);
+        }
+        
+        body.dark-mode footer {
+            background-color: var(--dark-bg-secondary);
+        }
+        
+        /* Diwali Theme Elements */
+        .diwali-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+        }
+        
+        body.dark-mode .diwali-background {
+            opacity: 1;
+        }
+        
+        .candle {
+            position: absolute;
+            width: 20px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ff9800, #ff5722);
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 0 10px #ff9800;
+            animation: flicker 2s infinite alternate;
+        }
+        
+        .candle:nth-child(1) { top: 10%; left: 5%; }
+        .candle:nth-child(2) { top: 20%; left: 15%; }
+        .candle:nth-child(3) { top: 15%; left: 85%; }
+        .candle:nth-child(4) { top: 25%; left: 75%; }
+        .candle:nth-child(5) { top: 70%; left: 10%; }
+        .candle:nth-child(6) { top: 80%; left: 90%; }
+        
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ffcc00;
+            box-shadow: 0 0 10px #ffcc00;
+            animation: explode 3s infinite;
+        }
+        
+        .firework:nth-child(7) { top: 30%; left: 30%; animation-delay: 0.5s; }
+        .firework:nth-child(8) { top: 40%; left: 60%; animation-delay: 1s; }
+        .firework:nth-child(9) { top: 60%; left: 40%; animation-delay: 1.5s; }
+        .firework:nth-child(10) { top: 50%; left: 80%; animation-delay: 2s; }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Diwali Theme Elements -->
+    <div class="diwali-background">
+        <div class="candle"></div>
+        <div class="candle"></div>
+        <div class="candle"></div>
+        <div class="candle"></div>
+        <div class="candle"></div>
+        <div class="candle"></div>
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="firework"></div>
+        <div class="firework"></div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span>🛒</span>
+            FreshMart Groceries
+        </div>
+        <button class="mode-toggle" id="modeToggle">
+            <span class="mode-icon">🌙</span>
+            <span class="mode-text">Dark Mode</span>
+        </button>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h1>Welcome to FreshMart Groceries</h1>
+            <p>Your one-stop shop for fresh, organic, and locally sourced groceries. We deliver quality and convenience right to your doorstep.</p>
+        </div>
+
+        <h2>Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🥦</div>
+                <div class="product-info">
+                    <h3 class="product-name">Fresh Broccoli</h3>
+                    <p class="product-price">$2.49</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍎</div>
+                <div class="product-info">
+                    <h3 class="product-name">Organic Apples</h3>
+                    <p class="product-price">$3.99/kg</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥛</div>
+                <div class="product-info">
+                    <h3 class="product-name">Fresh Milk</h3>
+                    <p class="product-price">$4.29</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🍞</div>
+                <div class="product-info">
+                    <h3 class="product-name">Whole Wheat Bread</h3>
+                    <p class="product-price">$2.99</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥚</div>
+                <div class="product-info">
+                    <h3 class="product-name">Free-Range Eggs</h3>
+                    <p class="product-price">$5.49</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🥑</div>
+                <div class="product-info">
+                    <h3 class="product-name">Hass Avocados</h3>
+                    <p class="product-price">$1.99 each</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 FreshMart Groceries. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modeToggle = document.getElementById('modeToggle');
+            const modeIcon = modeToggle.querySelector('.mode-icon');
+            const modeText = modeToggle.querySelector('.mode-text');
+            const body = document.body;
+            
+            // Check for saved theme preference or use OS preference
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const currentTheme = localStorage.getItem('theme');
+            
+            if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+                body.classList.add('dark-mode');
+                modeIcon.textContent = '☀️';
+                modeText.textContent = 'Light Mode';
+            } else {
+                body.classList.remove('dark-mode');
+                modeIcon.textContent = '🌙';
+                modeText.textContent = 'Dark Mode';
+            }
+            
+            // Toggle theme on button click
+            modeToggle.addEventListener('click', function() {
+                if (body.classList.contains('dark-mode')) {
+                    body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                    modeIcon.textContent = '🌙';
+                    modeText.textContent = 'Dark Mode';
+                } else {
+                    body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                    modeIcon.textContent = '☀️';
+                    modeText.textContent = 'Light Mode';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
